@@ -1,0 +1,28 @@
+# PyTorch: install separately with CUDA wheel, e.g.
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+# albumentations 1.2.0 requires numpy<2
+numpy<2.0
+
+# LLM4Seg
+transformers==4.46.3
+albumentations==1.2.0
+scikit-learn
+opencv-python-headless
+accelerate
+safetensors
+huggingface_hub
+
+# method/ (train_2d_BIN.py / test_2d_BIN.py)
+timm
+scipy
+matplotlib
+pillow
+medpy
+seaborn
+SimpleITK
+thop
+ml-collections
+
+# scripts / 汇总
+pandas
