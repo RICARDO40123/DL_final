@@ -1,33 +1,20 @@
-# 数据集与实验产物（体积大，勿提交）
-data/
-models/
-results/
-*.pth
-*.pt
-*.ckpt
-*.h5
-*.pkl
-*.npy
-*.npz
-
-# 环境与密钥
-.env
-.env.*
-*.pem
-id_rsa
-id_ed25519
-secrets/
-credentials.json
-
 # Python
 __pycache__/
 *.py[cod]
-*.egg-info/
 .venv/
-venv/
+*.egg-info/
 
-# 系统与 IDE
-.DS_Store
+# Results & weights
+results/
+weights/
+LLM4Seg/checkpoint/
+
+# IDE
 .idea/
 .vscode/
-*.swp
+
+# Logs
+*.log
+
+# OS
+.DS_Store

@@ -1,0 +1,78 @@
+"""模型注册表：薄封装 method/ 与 LLM4Seg/ 原有网络。"""
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "method" / "U_Net"))
+sys.path.insert(0, str(ROOT / "method" / "UNetpp"))
+sys.path.insert(0, str(ROOT / "method" / "TransUnet"))
+sys.path.insert(0, str(ROOT / "LLM4Seg"))
+
+from experiments.common.config import TrainConfig
+
+SUPPORTED_MODELS = [
+    "U_Net", "UNetpp", "TransUnet",
+    "CMUNeXt", "CMUNeXt-LLM",
+    # "U_Net-LLM",  # Phase 5 待实现
+]
+
+
+def build_cmunext_llm(cfg: TrainConfig):
+    """构建 CMUNeXt-LLM，用正确 layer 替换默认 llm4seg 模块。"""
+    import gc
+    import torch
+    from experiments.common.llm_weights import patch_llm_loaders
+    from network.CMUNeXt import cmunext_llm
+    from network.llm4seg import LLM4Seg
+
+    patch_llm_loaders()
+    model = cmunext_llm(
+        unfreeze=cfg.llm_unfreeze,
+        need_init=cfg.llm_need_init,
+        mode=cfg.llm_mode,
+    )
+    del model.llm4seg
+    gc.collect()
+    torch.cuda.empty_cache()
+    model.llm4seg = LLM4Seg(
+        unfreeze=cfg.llm_unfreeze,
+        need_init=cfg.llm_need_init,
+        mode=cfg.llm_mode,
+        channel=256,
+        layer=cfg.llm_layer,
+        h=16, w=16,
+    )
+    return model
+
+
+def build_model(cfg: TrainConfig):
+    name = cfg.model
+
+    if name == "U_Net":
+        from U_Net import U_Net
+        return U_Net()
+
+    if name == "UNetpp":
+        from UNetpp import NestedUNet
+        return NestedUNet(in_channel=3, out_channel=1)
+
+    if name == "TransUnet":
+        from TransUnet import TransUnet
+        return TransUnet()
+
+    if name == "CMUNeXt":
+        from network.CMUNeXt import cmunext
+        return cmunext()
+
+    if name == "CMUNeXt-LLM":
+        if not cfg.llm_mode:
+            raise ValueError("CMUNeXt-LLM requires --llm_mode llama|deepseek")
+        return build_cmunext_llm(cfg)
+
+    if name == "U_Net-LLM":
+        raise NotImplementedError(
+            "U_Net-LLM 尚未实现，见 UNIFICATION_PLAN.md Phase 5"
+        )
+
+    raise ValueError(f"Unknown model: {name}. Supported: {SUPPORTED_MODELS}")

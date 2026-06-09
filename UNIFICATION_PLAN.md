@@ -435,9 +435,36 @@ print(len(ds))  # 应等于 wc -l data/BUSI/id/train.txt → 623
 
 ---
 
-## 9. 需要你确认的问题
+## 9. 已确认决策（2025-06-08）
 
-请逐条回复（可以简短），我根据你的答案调整 Phase 1 的实现细节。
+| 编号 | 决策 |
+|------|------|
+| Q1 | **全 256**（与论文一致，横向对比公平；已实现） |
+| Q2 | **全部 100 epoch** |
+| Q3 | **LLM4Seg albumentations 增强** |
+| Q4 | **BUSI + KvasirSEG + tnscui**（不跑 ISIC） |
+| Q5 | **LLaMA + DeepSeek 都跑** |
+| Q6 | **U_Net-LLM 要做**，Phase 5 最后实现（已预留接口） |
+| Q7 | **新建 `experiments/`，不改原目录** |
+| Q8 | **每 epoch 评估 val**（选 val IoU 最优 checkpoint） |
+| Q9 | **统一 sigmoid > 0.5，去掉 min-max**（已实现） |
+| Q10 | **seed = 41** |
+
+**训练超参（全部模型统一，以 LLM4Seg / 论文为准）：**
+
+- img_size=256, batch_size=8, epochs=100, SGD lr=0.01, momentum=0.9, weight_decay=1e-4
+- 损失：BCEDiceLoss
+- LR 调度：poly decay `lr * (1 - iter/max_iter)^0.9`
+- 指标：IoU + F1；选模：val IoU
+
+**数据读取（以 method 为准）：**
+
+- 路径：`data/{DS}/{split}/image|mask/`
+- 索引：`data/{DS}/id/{split}.txt`
+
+---
+
+## 9b. 原待确认问题（存档）
 
 ### Q1. 输入尺寸是否统一？
 

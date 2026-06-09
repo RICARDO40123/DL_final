@@ -12,6 +12,7 @@ opencv-python-headless
 accelerate
 safetensors
 huggingface_hub
+modelscope
 
 # method/ (train_2d_BIN.py / test_2d_BIN.py)
 timm
