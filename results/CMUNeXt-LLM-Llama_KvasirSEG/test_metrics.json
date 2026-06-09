@@ -1,0 +1,10 @@
+{
+  "model": "CMUNeXt-LLM",
+  "llm_mode": "llama",
+  "dataset": "KvasirSEG",
+  "split": "test",
+  "IoU": 0.8065,
+  "F1": 0.8756,
+  "num_samples": 100,
+  "ckpt": "results/CMUNeXt-LLM-Llama_KvasirSEG/best.pth"
+}

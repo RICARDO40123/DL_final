@@ -1,0 +1,10 @@
+{
+  "model": "CMUNeXt-LLM",
+  "llm_mode": "deepseek",
+  "dataset": "tnscui",
+  "split": "test",
+  "IoU": 0.7594,
+  "F1": 0.8416,
+  "num_samples": 365,
+  "ckpt": "results/CMUNeXt-LLM-Deepseek_tnscui/best.pth"
+}

@@ -1,0 +1,10 @@
+{
+  "model": "CMUNeXt",
+  "llm_mode": null,
+  "dataset": "tnscui",
+  "split": "test",
+  "IoU": 0.7643,
+  "F1": 0.8449,
+  "num_samples": 365,
+  "ckpt": "results/CMUNeXt_tnscui/best.pth"
+}

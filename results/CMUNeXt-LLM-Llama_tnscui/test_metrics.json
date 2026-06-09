@@ -1,0 +1,10 @@
+{
+  "model": "CMUNeXt-LLM",
+  "llm_mode": "llama",
+  "dataset": "tnscui",
+  "split": "test",
+  "IoU": 0.7656,
+  "F1": 0.8476,
+  "num_samples": 365,
+  "ckpt": "results/CMUNeXt-LLM-Llama_tnscui/best.pth"
+}

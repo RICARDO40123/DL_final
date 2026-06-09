@@ -1,0 +1,10 @@
+{
+  "model": "CMUNeXt-LLM",
+  "llm_mode": "llama",
+  "dataset": "BUSI",
+  "split": "test",
+  "IoU": 0.6636,
+  "F1": 0.647,
+  "num_samples": 78,
+  "ckpt": "results/CMUNeXt-LLM-Llama_BUSI/best.pth"
+}

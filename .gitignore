@@ -1,20 +1,79 @@
-# Python
+# ========== 大文件（千万不要提交）==========
+# 数据集图像 ~1.3GB（保留 id/*.txt 划分列表可提交）
+data/**/image/
+data/**/mask/
+data/**/images/
+data/**/masks/
+
+# LLM 权重 ~13GB
+weights/
+
+# 训练 checkpoint（单个 13MB~249MB）
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.ckpt
+
+# ========== 实验输出（保留 json/csv，忽略大文件和日志）==========
+results/**/*.pth
+results/**/log.txt
+results/llm4seg/
+results/method/
+
+# 汇总表、test_metrics.json 等小文件会正常提交
+
+# ========== Python ==========
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
+.Python
 .venv/
+venv/
+env/
 *.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Results & weights
-results/
-weights/
-LLM4Seg/checkpoint/
+# ========== Jupyter ==========
+.ipynb_checkpoints/
 
-# IDE
+# ========== 下载缓存 ==========
+**/.cache/
+weights/ms_cache/
+*.incomplete
+
+# ModelScope / HuggingFace 标记文件
+.mv
+
+# ========== 密钥与本地配置 ==========
+.env
+.env.*
+*.pem
+*huggingface*token*
+.stored_tokens
+token
+
+# ========== IDE / 编辑器 ==========
 .idea/
 .vscode/
+*.swp
+*.swo
+*~
 
-# Logs
-*.log
-
-# OS
+# ========== 系统 ==========
 .DS_Store
+Thumbs.db
+
+# ========== LLM4Seg 原仓库产物 ==========
+LLM4Seg/checkpoint/
+LLM4Seg/data/
+
+# ========== 临时 / 备份 ==========
+*.log
+*.tmp
+*.bak
