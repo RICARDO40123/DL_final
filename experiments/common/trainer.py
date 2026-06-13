@@ -96,6 +96,7 @@ def train(cfg: TrainConfig):
             torch.save(model.state_dict(), ckpt_path)
             logger.info(f"=> saved best model (val_iou={val_iou:.4f})")
 
+    best_metrics["epochs"] = cfg.epochs
     metrics_path = os.path.join(result_dir, "best_val_metrics.json")
     with open(metrics_path, "w") as f:
         json.dump(best_metrics, f, indent=2)

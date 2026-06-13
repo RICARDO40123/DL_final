@@ -1,0 +1,10 @@
+{
+  "model": "TransUnet",
+  "llm_mode": null,
+  "dataset": "KvasirSEG",
+  "split": "test",
+  "IoU": 0.8008,
+  "F1": 0.8741,
+  "num_samples": 100,
+  "ckpt": "results/TransUnet_KvasirSEG/best.pth"
+}

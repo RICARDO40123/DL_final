@@ -1,0 +1,10 @@
+{
+  "model": "UNetpp",
+  "llm_mode": null,
+  "dataset": "tnscui",
+  "split": "test",
+  "IoU": 0.7485,
+  "F1": 0.8352,
+  "num_samples": 365,
+  "ckpt": "results/UNetpp_tnscui/best.pth"
+}

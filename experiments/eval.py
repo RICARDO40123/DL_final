@@ -69,11 +69,18 @@ def main():
 
     _, iou, f1 = evaluate_loader(model, loader, device)
 
+    epochs = None
+    sidecar = Path(args.ckpt).parent / "best_val_metrics.json"
+    if sidecar.exists():
+        with open(sidecar) as f:
+            epochs = json.load(f).get("epochs")
+
     result = {
         "model": cfg.model,
         "llm_mode": cfg.llm_mode,
         "dataset": cfg.dataset,
         "split": args.split,
+        "epochs": epochs,
         "IoU": round(iou, 4),
         "F1": round(f1, 4),
         "num_samples": len(dataset),

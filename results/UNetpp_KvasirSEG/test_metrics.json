@@ -1,0 +1,10 @@
+{
+  "model": "UNetpp",
+  "llm_mode": null,
+  "dataset": "KvasirSEG",
+  "split": "test",
+  "IoU": 0.8043,
+  "F1": 0.8795,
+  "num_samples": 100,
+  "ckpt": "results/UNetpp_KvasirSEG/best.pth"
+}

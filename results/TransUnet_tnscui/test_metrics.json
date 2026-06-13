@@ -1,0 +1,10 @@
+{
+  "model": "TransUnet",
+  "llm_mode": null,
+  "dataset": "tnscui",
+  "split": "test",
+  "IoU": 0.7778,
+  "F1": 0.8568,
+  "num_samples": 365,
+  "ckpt": "results/TransUnet_tnscui/best.pth"
+}

@@ -1,0 +1,11 @@
+{
+  "model": "CMUNeXt",
+  "llm_mode": null,
+  "dataset": "BUSI",
+  "split": "test",
+  "epochs": 300,
+  "IoU": 0.6893,
+  "F1": 0.6749,
+  "num_samples": 78,
+  "ckpt": "/home/Final/results_300ep/CMUNeXt_BUSI/best.pth"
+}

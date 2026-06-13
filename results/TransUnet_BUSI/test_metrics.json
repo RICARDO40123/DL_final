@@ -1,0 +1,10 @@
+{
+  "model": "TransUnet",
+  "llm_mode": null,
+  "dataset": "BUSI",
+  "split": "test",
+  "IoU": 0.6631,
+  "F1": 0.6321,
+  "num_samples": 78,
+  "ckpt": "results/TransUnet_BUSI/best.pth"
+}

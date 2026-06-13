@@ -21,6 +21,10 @@ results/**/log.txt
 results/llm4seg/
 results/method/
 
+# 300 epoch 补充复现（BUSI）
+results_300ep/**/*.pth
+results_300ep/**/log.txt
+
 # 汇总表、test_metrics.json 等小文件会正常提交
 
 # ========== Python ==========

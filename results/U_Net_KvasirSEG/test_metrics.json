@@ -1,0 +1,10 @@
+{
+  "model": "U_Net",
+  "llm_mode": null,
+  "dataset": "KvasirSEG",
+  "split": "test",
+  "IoU": 0.8175,
+  "F1": 0.8856,
+  "num_samples": 100,
+  "ckpt": "results/U_Net_KvasirSEG/best.pth"
+}

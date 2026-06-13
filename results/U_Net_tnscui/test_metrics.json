@@ -1,0 +1,10 @@
+{
+  "model": "U_Net",
+  "llm_mode": null,
+  "dataset": "tnscui",
+  "split": "test",
+  "IoU": 0.7563,
+  "F1": 0.8389,
+  "num_samples": 365,
+  "ckpt": "results/U_Net_tnscui/best.pth"
+}

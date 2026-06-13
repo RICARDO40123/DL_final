@@ -1,0 +1,10 @@
+{
+  "model": "UNetpp",
+  "llm_mode": null,
+  "dataset": "BUSI",
+  "split": "test",
+  "IoU": 0.6724,
+  "F1": 0.6138,
+  "num_samples": 78,
+  "ckpt": "results/UNetpp_BUSI/best.pth"
+}
