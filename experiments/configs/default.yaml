@@ -33,5 +33,4 @@ models:
   - CMUNeXt
   - CMUNeXt-LLM  # 需指定 llm_mode: llama | deepseek
 
-# 待实现（Phase 5）
-# - U_Net-LLM
+  - U_Net-LLM  # 需指定 llm_mode: llama | deepseek

@@ -3,7 +3,7 @@
 > 论文：*Pre-trained LLM is a Semantic-Aware and Generalizable Segmentation Booster* (MICCAI 2025)  
 > 项目路径：`/home/Final`  
 > 实验平台：**NVIDIA GeForce RTX 4090（24GB）** @ AutoDL  
-> 最后更新：2026-06-14（主实验 + §12 失败分析 + §13 EMCAD 改进代码就绪，改进实验待跑）
+> 最后更新：2026-06-14（主实验 + §12 失败分析 + §13 EMCAD 双顺序改进实验已完成）
 
 ---
 
@@ -301,6 +301,14 @@ DeepSeek 在 2/3 数据集上 IoU 更高，与论文 Table 2 趋势大致一致�
 ├── all_results.csv                 ← 2 行汇总
 ├── CMUNeXt_BUSI/
 └── CMUNeXt-LLM-Llama_BUSI/
+
+/home/Final/results_improvement/    ← §13 EMCAD 双顺序改进（BUSI）
+├── all_results.csv                 ← 2 行汇总
+├── CMUNeXt-LLM-AttnPost-Deepseek_BUSI/
+│   └── failure_analysis/           ← 可选失败分析
+└── CMUNeXt-LLM-AttnPre-Deepseek_BUSI/
+    └── failure_analysis/
+
     每个目录含：best.pth、best_val_metrics.json、log.txt、test_metrics.json
 ```
 
@@ -327,7 +335,7 @@ python experiments/collect_results.py --results_root results_300ep # 300 epoch
 | 6 | 多 seed 平均（提升结论可靠性） | 未做 |
 | 7 | 300 epoch 对照实验（BUSI，CMUNeXt + LLaMA） | **已完成**（§11） |
 | 8 | BUSI 失败案例分析（CMUNeXt + DeepSeek，Top 10） | **已完成**（§12） |
-| 9 | EMCAD 双顺序改进（AttnPost / AttnPre × BUSI） | **代码就绪**，实验待跑（§13） |
+| 9 | EMCAD 双顺序改进（AttnPost / AttnPre × BUSI） | **已完成**（§13） |
 
 ---
 
@@ -612,32 +620,75 @@ python experiments/eval.py --model CMUNeXt-LLM-AttnPost --dataset BUSI \
   --results_root $RESULTS --split test --gpu 0
 ```
 
-### 13.4 实验对比表（跑完后填入）
+### 13.4 实验对比表
 
-| 模型 | 插入顺序 | test IoU | test F1 | 备注 |
-|------|----------|----------|---------|------|
-| CMUNeXt + DeepSeek（baseline） | 无 EMCAD | **0.6889** | 0.6641 | `results/` |
-| + EMCAD **AttnPost** | LLM → EMCAD → dec | *待跑* | *待跑* | `results_improvement/` |
-| + EMCAD **AttnPre** | EMCAD → LLM → dec | *待跑* | *待跑* | `results_improvement/` |
+| 模型 | 插入顺序 | best epoch | val IoU | val F1 | test IoU | test F1 | Δ IoU vs baseline |
+|------|----------|------------|---------|--------|----------|---------|-------------------|
+| CMUNeXt + DeepSeek（baseline） | 无 EMCAD | 91 | 0.6797 | 0.6712 | **0.6889** | **0.6641** | — |
+| + EMCAD **AttnPost** | LLM → EMCAD → dec | 98 | 0.6779 | 0.6553 | 0.6841 | 0.6550 | **−0.48 pp** |
+| + EMCAD **AttnPre** | EMCAD → LLM → dec | 99 | **0.7092** | 0.6597 | **0.6958** | 0.6514 | **+0.69 pp** |
 
-汇总文件：`results_improvement/all_results.csv`（跑完后 2 行）。
+汇总文件：`results_improvement/all_results.csv`（2 行）。
 
-### 13.5 顺序消融与结果分析（跑完后撰写）
+**整体结论：**
 
-**对比维度：**
+- **AttnPre** 在 test IoU 上 **唯一超过 baseline**（0.6958 vs 0.6889，+0.69 pp），val IoU 亦最高（0.7092）。
+- **AttnPost** test IoU 略低于 baseline（−0.48 pp），与「LLM 后再 refine」在本设定下未带来增益一致。
+- 两变体 test F1 均略低于 baseline（0.6550 / 0.6514 vs 0.6641），说明 EMCAD 对 **精确率–召回率平衡** 的改善有限，IoU 与 F1 结论不完全一致。
 
-1. **整体 IoU/F1**：AttnPost vs AttnPre vs baseline 0.6889
-2. **normal 假阳性**：对两变体各跑 `analyze_failures.py`，看 Top10 中 `normal (*)` 数量是否少于 baseline 的 6/10
-3. **AttnPost vs AttnPre**：若 Pre 在 normal 上更好、Post 在 malignant 边界上更好，则与 §12 假设一致
+### 13.5 顺序消融与结果分析
 
-**分析框架（无论结果好坏均可写）：**
+#### 13.5.1 IoU：Pre 优于 Post，且 Pre 略超 baseline
 
-- **若 IoU 上升**：EMCAD 在瓶颈层抑制背景 / 强化病灶通道；Pre 或 Post 中更优者与失败模式对应
-- **若 IoU 不变或下降**：100 epoch 内 EMCAD 与冻结 LLM 未充分协同；BCEDiceLoss 对 GT 为空样本约束弱；AttnPre 改变 LLM 输入分布导致收敛更难
+| 对比 | 观察 |
+|------|------|
+| AttnPre vs baseline | test IoU +0.69 pp；val IoU 0.7092 > baseline 0.6797 |
+| AttnPost vs baseline | test IoU −0.48 pp；与 baseline 基本持平偏劣 |
+| AttnPre vs AttnPost | Pre 高 +1.17 pp（test），与 §12 假设「LLM 前降噪有利于整体分割」部分一致 |
 
-> 改进策略的详细论述由作者自行补充于本节或独立小节。
+**可能原因：**
 
-### 13.6 交付文件索引
+1. **Pre-LLM**：EMCAD 在送入冻结 LLM 前抑制背景暗区激活，减少 normal 假阳性来源，LLM 处理的特征更「干净」，整体 IoU 提升。
+2. **Post-LLM**：LLM 已输出的语义特征中若含误激活，后置 EMCAD 需「纠正」LLM 错误，难度更大；且 100 epoch 内 EMCAD 与已收敛的 LLM 输出统计未必充分适配。
+3. **额外参数**：两变体均从头训练，EMCAD 随机初始化需与 backbone+LLM 同步收敛，Pre 顺序可能更易与 encoder 特征联合学习。
+
+#### 13.5.2 失败案例分析（Top 10，对比 §12）
+
+已对两变体运行 `analyze_failures.py`（对比 baseline checkpoint），Worst 10 IoU 尾部：
+
+| 模型 | Worst 10 IoU（升序尾部） | Top10 中 normal | Top10 中 benign | Top10 中 malignant |
+|------|--------------------------|-----------------|-----------------|-------------------|
+| Baseline（§12） | …0.0000×9, 0.2128 | **6/10** | 3/10 | 1/10 |
+| AttnPost | …0.0000×8, 0.0678 | **6/10** | 3/10 | 1/10 |
+| AttnPre | …0.0000×8, 0.0812 | **5/10** | 4/10 | 1/10 |
+
+**解读：**
+
+1. **normal 假阳性**：AttnPre 将 Top10 中 normal 从 6 降至 **5**，与 Pre-LLM 抑制背景误激活的动机一致；AttnPost 仍为 6，未改善。
+2. **完全失败样本（IoU=0）**：baseline 9 个 → 两变体均为 **8 个**，略有减少但 hardest cases 仍存在（如 `benign (116)`、`benign (212)` 等三例 benign 漏检仍在 Top10）。
+3. **malignant (107)**：baseline IoU 0.2128 → AttnPost **0.0678**（更差）→ AttnPre 未进 Top10（该样本相对改善）。Post-LLM 对复杂恶性边界 **未带来** §12 预期的 refine 效果。
+4. **AttnPre Top10 #10** 变为 `benign (32)`（IoU 0.0812），baseline 上该样本 IoU 为 0.5663，说明 EMCAD-Pre 在部分 benign 上反而退化——整体 IoU 提升来自「多数样本小幅改善」，而非所有难样本统一变好。
+
+#### 13.5.3 综合结论（§4 结果分析）
+
+| 维度 | 结论 |
+|------|------|
+| 是否超越 baseline | **仅 AttnPre 在 test IoU 上略超**（+0.69 pp）；AttnPost 略低 |
+| 改进是否有效 | **部分有效**：EMCAD + Pre-LLM 顺序在 BUSI 上带来可辨识 IoU 增益，且 val IoU 提升更明显（0.7092） |
+| 与 §12 动机对齐度 | Pre 降低 normal FP（6→5）与假设一致；benign 完全漏检、Post 对恶性边界未解决 |
+| 为何 F1 未同步提升 | BCEDiceLoss 未针对 FP/FN 单独加权；EMCAD 可能扩大或缩小预测区域，影响 precision-recall 权衡 |
+| 工程结论 | **推荐顺序：EMCAD → LLM（AttnPre）**；Post-LLM 在本实验设定下不推荐 |
+
+> 改进策略的详细论述与后续工作由作者自行补充。
+
+### 13.6 失败分析文件索引
+
+```
+results_improvement/CMUNeXt-LLM-AttnPost-Deepseek_BUSI/failure_analysis/
+results_improvement/CMUNeXt-LLM-AttnPre-Deepseek_BUSI/failure_analysis/
+```
+
+### 13.7 代码与脚本索引
 
 ```
 experiments/models/cmunext_llm_attn.py          # CAB/SAB/EMCAD + wrapper
@@ -645,7 +696,10 @@ experiments/models/__init__.py                  # 注册 AttnPost / AttnPre
 experiments/common/config.py                    # result_dir 命名
 experiments/scripts/run_improvement_busi.sh     # 主实验脚本
 experiments/scripts/run_improvement_failure_analysis.sh  # 可选失败分析
-results_improvement/                            # 改进实验输出（跑后出现）
+results_improvement/                            # 改进实验输出（已完成）
+    ├── CMUNeXt-LLM-AttnPost-Deepseek_BUSI/
+    ├── CMUNeXt-LLM-AttnPre-Deepseek_BUSI/
+    └── all_results.csv
 ```
 
 ---

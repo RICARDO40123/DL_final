@@ -50,6 +50,8 @@ class TrainConfig:
             name = f"CMUNeXt-LLM-AttnPost-{self.llm_mode.capitalize()}"
         elif self.model == "CMUNeXt-LLM-AttnPre" and self.llm_mode:
             name = f"CMUNeXt-LLM-AttnPre-{self.llm_mode.capitalize()}"
+        elif self.model == "U_Net-LLM" and self.llm_mode:
+            name = f"U_Net-LLM-{self.llm_mode.capitalize()}"
         import os
         return os.path.join(self.results_root, f"{name}_{self.dataset}")
 
@@ -59,6 +61,7 @@ class TrainConfig:
             "CMUNeXt-LLM",
             "CMUNeXt-LLM-AttnPost",
             "CMUNeXt-LLM-AttnPre",
+            "U_Net-LLM",
         )
         if self.model in llm_models and self.llm_mode and self.llm_layer is None:
             self.llm_layer = LLM_LAYERS[self.llm_mode]

@@ -15,7 +15,7 @@ SUPPORTED_MODELS = [
     "U_Net", "UNetpp", "TransUnet",
     "CMUNeXt", "CMUNeXt-LLM",
     "CMUNeXt-LLM-AttnPost", "CMUNeXt-LLM-AttnPre",
-    # "U_Net-LLM",  # Phase 5 待实现
+    "U_Net-LLM",
 ]
 
 
@@ -80,8 +80,10 @@ def build_model(cfg: TrainConfig):
         return build_cmunext_llm_attn(cfg, attn_position=attn_position)
 
     if name == "U_Net-LLM":
-        raise NotImplementedError(
-            "U_Net-LLM 尚未实现，见 UNIFICATION_PLAN.md Phase 5"
-        )
+        if not cfg.llm_mode:
+            raise ValueError("U_Net-LLM requires --llm_mode llama|deepseek")
+        from experiments.models.u_net_llm import build_u_net_llm
+
+        return build_u_net_llm(cfg)
 
     raise ValueError(f"Unknown model: {name}. Supported: {SUPPORTED_MODELS}")

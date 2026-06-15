@@ -43,6 +43,8 @@ def main():
         elif model in ("CMUNeXt-LLM-AttnPost", "CMUNeXt-LLM-AttnPre") and llm != "-":
             suffix = "AttnPost" if model == "CMUNeXt-LLM-AttnPost" else "AttnPre"
             display = f"CMUNeXt-LLM-{suffix}-{llm.capitalize()}"
+        elif model == "U_Net-LLM" and llm != "-":
+            display = f"U_Net-LLM-{llm.capitalize()}"
         else:
             display = model
         rows.append({
