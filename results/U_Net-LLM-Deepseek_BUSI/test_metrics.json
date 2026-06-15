@@ -1,0 +1,11 @@
+{
+  "model": "U_Net-LLM",
+  "llm_mode": "deepseek",
+  "dataset": "BUSI",
+  "split": "test",
+  "epochs": 100,
+  "IoU": 0.6824,
+  "F1": 0.6523,
+  "num_samples": 78,
+  "ckpt": "/home/Final/results/U_Net-LLM-Deepseek_BUSI/best.pth"
+}
