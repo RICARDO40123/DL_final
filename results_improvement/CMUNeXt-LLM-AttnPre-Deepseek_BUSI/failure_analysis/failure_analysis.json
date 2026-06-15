@@ -1,0 +1,1810 @@
+{
+  "summary": {
+    "model": "CMUNeXt-LLM-AttnPre",
+    "llm_mode": "deepseek",
+    "dataset": "BUSI",
+    "split": "test",
+    "ckpt": "/home/Final/results_improvement/CMUNeXt-LLM-AttnPre-Deepseek_BUSI/best.pth",
+    "num_samples": 78,
+    "mean_IoU": 0.6958,
+    "mean_F1": 0.6514,
+    "worst_k": 10,
+    "class_distribution_all": {
+      "benign": 43,
+      "malignant": 21,
+      "unknown": 14
+    },
+    "class_distribution_worst": {
+      "benign": 4,
+      "malignant": 1,
+      "unknown": 5
+    },
+    "failure_mode_counts": {
+      "over_segmentation": 6,
+      "under_segmentation": 4
+    }
+  },
+  "worst_cases": [
+    {
+      "idx": 0,
+      "fname": "benign (116).png",
+      "case": "benign (116)",
+      "class": "benign",
+      "IoU": 0.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 792,
+        "pred_area_px": 8261,
+        "gt_area_ratio": 0.0121,
+        "pred_area_ratio": 0.1261,
+        "pred_gt_area_ratio": 10.4306,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      },
+      "rank": 1,
+      "figure": "figures/worst_01_benign_(116).png",
+      "baseline": {
+        "IoU": 0.0,
+        "F1": 0.0
+      },
+      "baseline_delta_IoU": 0.0,
+      "robustness": {
+        "clean": {
+          "IoU": 0.0,
+          "F1": 0.0
+        },
+        "gaussian_noise": {
+          "IoU": 0.0,
+          "F1": 0.0,
+          "delta_IoU": 0.0
+        },
+        "brightness_shift": {
+          "IoU": 0.0,
+          "F1": 0.0,
+          "delta_IoU": 0.0
+        }
+      }
+    },
+    {
+      "idx": 12,
+      "fname": "benign (212).png",
+      "case": "benign (212)",
+      "class": "benign",
+      "IoU": 0.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 5553,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0847,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "medium_lesion"
+      },
+      "rank": 2,
+      "figure": "figures/worst_02_benign_(212).png",
+      "baseline": {
+        "IoU": 0.0,
+        "F1": 0.0
+      },
+      "baseline_delta_IoU": 0.0,
+      "robustness": {
+        "clean": {
+          "IoU": 0.0,
+          "F1": 0.0
+        },
+        "gaussian_noise": {
+          "IoU": 0.0,
+          "F1": 0.0,
+          "delta_IoU": 0.0
+        },
+        "brightness_shift": {
+          "IoU": 0.0189,
+          "F1": 0.037,
+          "delta_IoU": 0.0189
+        }
+      }
+    },
+    {
+      "idx": 29,
+      "fname": "benign (407).png",
+      "case": "benign (407)",
+      "class": "benign",
+      "IoU": 0.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 23451,
+        "pred_area_px": 1102,
+        "gt_area_ratio": 0.3578,
+        "pred_area_ratio": 0.0168,
+        "pred_gt_area_ratio": 0.047,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "large_lesion"
+      },
+      "rank": 3,
+      "figure": "figures/worst_03_benign_(407).png",
+      "baseline": {
+        "IoU": 0.0,
+        "F1": 0.0
+      },
+      "baseline_delta_IoU": 0.0,
+      "robustness": {
+        "clean": {
+          "IoU": 0.0,
+          "F1": 0.0
+        },
+        "gaussian_noise": {
+          "IoU": 0.0,
+          "F1": 0.0,
+          "delta_IoU": 0.0
+        },
+        "brightness_shift": {
+          "IoU": 0.7098,
+          "F1": 0.8303,
+          "delta_IoU": 0.7098
+        }
+      }
+    },
+    {
+      "idx": 66,
+      "fname": "normal (113).png",
+      "case": "normal (113)",
+      "class": "unknown",
+      "IoU": 0.0,
+      "F1": 0.135,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 4745,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0724,
+        "pred_gt_area_ratio": 4745000000.0,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      },
+      "rank": 4,
+      "figure": "figures/worst_04_normal_(113).png",
+      "baseline": {
+        "IoU": 0.0,
+        "F1": 0.1151
+      },
+      "baseline_delta_IoU": 0.0,
+      "robustness": {
+        "clean": {
+          "IoU": 0.0,
+          "F1": 0.135
+        },
+        "gaussian_noise": {
+          "IoU": 0.0,
+          "F1": 0.1293,
+          "delta_IoU": 0.0
+        },
+        "brightness_shift": {
+          "IoU": 0.0,
+          "F1": 0.1339,
+          "delta_IoU": 0.0
+        }
+      }
+    },
+    {
+      "idx": 67,
+      "fname": "normal (122).png",
+      "case": "normal (122)",
+      "class": "unknown",
+      "IoU": 0.0,
+      "F1": 0.0122,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 403,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0061,
+        "pred_gt_area_ratio": 403000000.0,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      },
+      "rank": 5,
+      "figure": "figures/worst_05_normal_(122).png",
+      "baseline": {
+        "IoU": 0.0,
+        "F1": 0.0124
+      },
+      "baseline_delta_IoU": 0.0,
+      "robustness": {
+        "clean": {
+          "IoU": 0.0,
+          "F1": 0.0122
+        },
+        "gaussian_noise": {
+          "IoU": 0.0,
+          "F1": 0.0122,
+          "delta_IoU": 0.0
+        },
+        "brightness_shift": {
+          "IoU": 0.0,
+          "F1": 0.0109,
+          "delta_IoU": 0.0
+        }
+      }
+    },
+    {
+      "idx": 70,
+      "fname": "normal (15).png",
+      "case": "normal (15)",
+      "class": "unknown",
+      "IoU": 0.0,
+      "F1": 0.0772,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 2631,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0401,
+        "pred_gt_area_ratio": 2631000000.0,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      },
+      "rank": 6,
+      "figure": "figures/worst_06_normal_(15).png",
+      "baseline": {
+        "IoU": 1.0,
+        "F1": 0.0
+      },
+      "baseline_delta_IoU": 1.0,
+      "robustness": {
+        "clean": {
+          "IoU": 0.0,
+          "F1": 0.0772
+        },
+        "gaussian_noise": {
+          "IoU": 0.0,
+          "F1": 0.0761,
+          "delta_IoU": 0.0
+        },
+        "brightness_shift": {
+          "IoU": 0.0,
+          "F1": 0.0057,
+          "delta_IoU": 0.0
+        }
+      }
+    },
+    {
+      "idx": 71,
+      "fname": "normal (25).png",
+      "case": "normal (25)",
+      "class": "unknown",
+      "IoU": 0.0,
+      "F1": 0.012,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 397,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0061,
+        "pred_gt_area_ratio": 397000000.0,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      },
+      "rank": 7,
+      "figure": "figures/worst_07_normal_(25).png",
+      "baseline": {
+        "IoU": 0.0,
+        "F1": 0.0127
+      },
+      "baseline_delta_IoU": 0.0,
+      "robustness": {
+        "clean": {
+          "IoU": 0.0,
+          "F1": 0.012
+        },
+        "gaussian_noise": {
+          "IoU": 0.0,
+          "F1": 0.012,
+          "delta_IoU": 0.0
+        },
+        "brightness_shift": {
+          "IoU": 0.0,
+          "F1": 0.012,
+          "delta_IoU": 0.0
+        }
+      }
+    },
+    {
+      "idx": 76,
+      "fname": "normal (77).png",
+      "case": "normal (77)",
+      "class": "unknown",
+      "IoU": 0.0,
+      "F1": 0.004,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 132,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.002,
+        "pred_gt_area_ratio": 132000000.0,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      },
+      "rank": 8,
+      "figure": "figures/worst_08_normal_(77).png",
+      "baseline": {
+        "IoU": 0.0,
+        "F1": 0.0358
+      },
+      "baseline_delta_IoU": 0.0,
+      "robustness": {
+        "clean": {
+          "IoU": 0.0,
+          "F1": 0.004
+        },
+        "gaussian_noise": {
+          "IoU": 0.0,
+          "F1": 0.0002,
+          "delta_IoU": 0.0
+        },
+        "brightness_shift": {
+          "IoU": 0.0,
+          "F1": 0.0537,
+          "delta_IoU": 0.0
+        }
+      }
+    },
+    {
+      "idx": 43,
+      "fname": "malignant (107).png",
+      "case": "malignant (107)",
+      "class": "malignant",
+      "IoU": 0.0431,
+      "F1": 0.0826,
+      "features": {
+        "gt_area_px": 7970,
+        "pred_area_px": 605,
+        "gt_area_ratio": 0.1216,
+        "pred_area_ratio": 0.0092,
+        "pred_gt_area_ratio": 0.0759,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "medium_lesion"
+      },
+      "rank": 9,
+      "figure": "figures/worst_09_malignant_(107).png",
+      "baseline": {
+        "IoU": 0.2128,
+        "F1": 0.351
+      },
+      "baseline_delta_IoU": 0.1697,
+      "robustness": {
+        "clean": {
+          "IoU": 0.0431,
+          "F1": 0.0826
+        },
+        "gaussian_noise": {
+          "IoU": 0.0193,
+          "F1": 0.0379,
+          "delta_IoU": -0.0238
+        },
+        "brightness_shift": {
+          "IoU": 0.0,
+          "F1": 0.0,
+          "delta_IoU": -0.0431
+        }
+      }
+    },
+    {
+      "idx": 19,
+      "fname": "benign (32).png",
+      "case": "benign (32)",
+      "class": "benign",
+      "IoU": 0.0812,
+      "F1": 0.1501,
+      "features": {
+        "gt_area_px": 7874,
+        "pred_area_px": 718,
+        "gt_area_ratio": 0.1201,
+        "pred_area_ratio": 0.011,
+        "pred_gt_area_ratio": 0.0912,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "medium_lesion"
+      },
+      "rank": 10,
+      "figure": "figures/worst_10_benign_(32).png",
+      "baseline": {
+        "IoU": 0.5663,
+        "F1": 0.7231
+      },
+      "baseline_delta_IoU": 0.4851,
+      "robustness": {
+        "clean": {
+          "IoU": 0.0812,
+          "F1": 0.1501
+        },
+        "gaussian_noise": {
+          "IoU": 0.0425,
+          "F1": 0.0816,
+          "delta_IoU": -0.0387
+        },
+        "brightness_shift": {
+          "IoU": 0.0,
+          "F1": 0.0,
+          "delta_IoU": -0.0812
+        }
+      }
+    }
+  ],
+  "best_cases": [
+    {
+      "idx": 64,
+      "fname": "normal (102).png",
+      "case": "normal (102)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 65,
+      "fname": "normal (11).png",
+      "case": "normal (11)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 68,
+      "fname": "normal (123).png",
+      "case": "normal (123)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    }
+  ],
+  "all_samples": [
+    {
+      "idx": 0,
+      "fname": "benign (116).png",
+      "case": "benign (116)",
+      "class": "benign",
+      "IoU": 0.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 792,
+        "pred_area_px": 8261,
+        "gt_area_ratio": 0.0121,
+        "pred_area_ratio": 0.1261,
+        "pred_gt_area_ratio": 10.4306,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 1,
+      "fname": "benign (121).png",
+      "case": "benign (121)",
+      "class": "benign",
+      "IoU": 0.9129,
+      "F1": 0.9545,
+      "features": {
+        "gt_area_px": 2935,
+        "pred_area_px": 2905,
+        "gt_area_ratio": 0.0448,
+        "pred_area_ratio": 0.0443,
+        "pred_gt_area_ratio": 0.9898,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 2,
+      "fname": "benign (126).png",
+      "case": "benign (126)",
+      "class": "benign",
+      "IoU": 0.8203,
+      "F1": 0.9013,
+      "features": {
+        "gt_area_px": 835,
+        "pred_area_px": 745,
+        "gt_area_ratio": 0.0127,
+        "pred_area_ratio": 0.0114,
+        "pred_gt_area_ratio": 0.8922,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 3,
+      "fname": "benign (129).png",
+      "case": "benign (129)",
+      "class": "benign",
+      "IoU": 0.9057,
+      "F1": 0.9505,
+      "features": {
+        "gt_area_px": 939,
+        "pred_area_px": 900,
+        "gt_area_ratio": 0.0143,
+        "pred_area_ratio": 0.0137,
+        "pred_gt_area_ratio": 0.9585,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 4,
+      "fname": "benign (150).png",
+      "case": "benign (150)",
+      "class": "benign",
+      "IoU": 0.6871,
+      "F1": 0.8145,
+      "features": {
+        "gt_area_px": 317,
+        "pred_area_px": 454,
+        "gt_area_ratio": 0.0048,
+        "pred_area_ratio": 0.0069,
+        "pred_gt_area_ratio": 1.4322,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 5,
+      "fname": "benign (162).png",
+      "case": "benign (162)",
+      "class": "benign",
+      "IoU": 0.8257,
+      "F1": 0.9046,
+      "features": {
+        "gt_area_px": 316,
+        "pred_area_px": 365,
+        "gt_area_ratio": 0.0048,
+        "pred_area_ratio": 0.0056,
+        "pred_gt_area_ratio": 1.1551,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 6,
+      "fname": "benign (164).png",
+      "case": "benign (164)",
+      "class": "benign",
+      "IoU": 0.5904,
+      "F1": 0.7424,
+      "features": {
+        "gt_area_px": 10330,
+        "pred_area_px": 7969,
+        "gt_area_ratio": 0.1576,
+        "pred_area_ratio": 0.1216,
+        "pred_gt_area_ratio": 0.7714,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 7,
+      "fname": "benign (165).png",
+      "case": "benign (165)",
+      "class": "benign",
+      "IoU": 0.5097,
+      "F1": 0.6753,
+      "features": {
+        "gt_area_px": 416,
+        "pred_area_px": 668,
+        "gt_area_ratio": 0.0063,
+        "pred_area_ratio": 0.0102,
+        "pred_gt_area_ratio": 1.6058,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 8,
+      "fname": "benign (167).png",
+      "case": "benign (167)",
+      "class": "benign",
+      "IoU": 0.8567,
+      "F1": 0.9228,
+      "features": {
+        "gt_area_px": 636,
+        "pred_area_px": 673,
+        "gt_area_ratio": 0.0097,
+        "pred_area_ratio": 0.0103,
+        "pred_gt_area_ratio": 1.0582,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 9,
+      "fname": "benign (173).png",
+      "case": "benign (173)",
+      "class": "benign",
+      "IoU": 0.9145,
+      "F1": 0.9554,
+      "features": {
+        "gt_area_px": 6664,
+        "pred_area_px": 6376,
+        "gt_area_ratio": 0.1017,
+        "pred_area_ratio": 0.0973,
+        "pred_gt_area_ratio": 0.9568,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 10,
+      "fname": "benign (180).png",
+      "case": "benign (180)",
+      "class": "benign",
+      "IoU": 0.9241,
+      "F1": 0.9605,
+      "features": {
+        "gt_area_px": 1654,
+        "pred_area_px": 1565,
+        "gt_area_ratio": 0.0252,
+        "pred_area_ratio": 0.0239,
+        "pred_gt_area_ratio": 0.9462,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 11,
+      "fname": "benign (183).png",
+      "case": "benign (183)",
+      "class": "benign",
+      "IoU": 0.7309,
+      "F1": 0.8446,
+      "features": {
+        "gt_area_px": 492,
+        "pred_area_px": 666,
+        "gt_area_ratio": 0.0075,
+        "pred_area_ratio": 0.0102,
+        "pred_gt_area_ratio": 1.3537,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 12,
+      "fname": "benign (212).png",
+      "case": "benign (212)",
+      "class": "benign",
+      "IoU": 0.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 5553,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0847,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 13,
+      "fname": "benign (218).png",
+      "case": "benign (218)",
+      "class": "benign",
+      "IoU": 0.9391,
+      "F1": 0.9686,
+      "features": {
+        "gt_area_px": 8254,
+        "pred_area_px": 8444,
+        "gt_area_ratio": 0.1259,
+        "pred_area_ratio": 0.1288,
+        "pred_gt_area_ratio": 1.023,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 14,
+      "fname": "benign (222).png",
+      "case": "benign (222)",
+      "class": "benign",
+      "IoU": 0.8681,
+      "F1": 0.9294,
+      "features": {
+        "gt_area_px": 2305,
+        "pred_area_px": 2425,
+        "gt_area_ratio": 0.0352,
+        "pred_area_ratio": 0.037,
+        "pred_gt_area_ratio": 1.0521,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 15,
+      "fname": "benign (237).png",
+      "case": "benign (237)",
+      "class": "benign",
+      "IoU": 0.8348,
+      "F1": 0.91,
+      "features": {
+        "gt_area_px": 6239,
+        "pred_area_px": 5592,
+        "gt_area_ratio": 0.0952,
+        "pred_area_ratio": 0.0853,
+        "pred_gt_area_ratio": 0.8963,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 16,
+      "fname": "benign (238).png",
+      "case": "benign (238)",
+      "class": "benign",
+      "IoU": 0.898,
+      "F1": 0.9463,
+      "features": {
+        "gt_area_px": 5823,
+        "pred_area_px": 6345,
+        "gt_area_ratio": 0.0889,
+        "pred_area_ratio": 0.0968,
+        "pred_gt_area_ratio": 1.0896,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 17,
+      "fname": "benign (301).png",
+      "case": "benign (301)",
+      "class": "benign",
+      "IoU": 0.8373,
+      "F1": 0.9114,
+      "features": {
+        "gt_area_px": 332,
+        "pred_area_px": 368,
+        "gt_area_ratio": 0.0051,
+        "pred_area_ratio": 0.0056,
+        "pred_gt_area_ratio": 1.1084,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 18,
+      "fname": "benign (31).png",
+      "case": "benign (31)",
+      "class": "benign",
+      "IoU": 0.8702,
+      "F1": 0.9306,
+      "features": {
+        "gt_area_px": 407,
+        "pred_area_px": 429,
+        "gt_area_ratio": 0.0062,
+        "pred_area_ratio": 0.0065,
+        "pred_gt_area_ratio": 1.0541,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 19,
+      "fname": "benign (32).png",
+      "case": "benign (32)",
+      "class": "benign",
+      "IoU": 0.0812,
+      "F1": 0.1501,
+      "features": {
+        "gt_area_px": 7874,
+        "pred_area_px": 718,
+        "gt_area_ratio": 0.1201,
+        "pred_area_ratio": 0.011,
+        "pred_gt_area_ratio": 0.0912,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 20,
+      "fname": "benign (324).png",
+      "case": "benign (324)",
+      "class": "benign",
+      "IoU": 0.8287,
+      "F1": 0.9064,
+      "features": {
+        "gt_area_px": 483,
+        "pred_area_px": 446,
+        "gt_area_ratio": 0.0074,
+        "pred_area_ratio": 0.0068,
+        "pred_gt_area_ratio": 0.9234,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 21,
+      "fname": "benign (354).png",
+      "case": "benign (354)",
+      "class": "benign",
+      "IoU": 0.8397,
+      "F1": 0.9129,
+      "features": {
+        "gt_area_px": 5822,
+        "pred_area_px": 6782,
+        "gt_area_ratio": 0.0888,
+        "pred_area_ratio": 0.1035,
+        "pred_gt_area_ratio": 1.1649,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 22,
+      "fname": "benign (36).png",
+      "case": "benign (36)",
+      "class": "benign",
+      "IoU": 0.9569,
+      "F1": 0.978,
+      "features": {
+        "gt_area_px": 6695,
+        "pred_area_px": 6657,
+        "gt_area_ratio": 0.1022,
+        "pred_area_ratio": 0.1016,
+        "pred_gt_area_ratio": 0.9943,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 23,
+      "fname": "benign (360).png",
+      "case": "benign (360)",
+      "class": "benign",
+      "IoU": 0.2153,
+      "F1": 0.3544,
+      "features": {
+        "gt_area_px": 2640,
+        "pred_area_px": 11532,
+        "gt_area_ratio": 0.0403,
+        "pred_area_ratio": 0.176,
+        "pred_gt_area_ratio": 4.3682,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 24,
+      "fname": "benign (361).png",
+      "case": "benign (361)",
+      "class": "benign",
+      "IoU": 0.8789,
+      "F1": 0.9356,
+      "features": {
+        "gt_area_px": 5173,
+        "pred_area_px": 5272,
+        "gt_area_ratio": 0.0789,
+        "pred_area_ratio": 0.0804,
+        "pred_gt_area_ratio": 1.0191,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 25,
+      "fname": "benign (371).png",
+      "case": "benign (371)",
+      "class": "benign",
+      "IoU": 0.1798,
+      "F1": 0.3048,
+      "features": {
+        "gt_area_px": 12163,
+        "pred_area_px": 2386,
+        "gt_area_ratio": 0.1856,
+        "pred_area_ratio": 0.0364,
+        "pred_gt_area_ratio": 0.1962,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 26,
+      "fname": "benign (373).png",
+      "case": "benign (373)",
+      "class": "benign",
+      "IoU": 0.9118,
+      "F1": 0.9539,
+      "features": {
+        "gt_area_px": 2634,
+        "pred_area_px": 2547,
+        "gt_area_ratio": 0.0402,
+        "pred_area_ratio": 0.0389,
+        "pred_gt_area_ratio": 0.967,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 27,
+      "fname": "benign (376).png",
+      "case": "benign (376)",
+      "class": "benign",
+      "IoU": 0.8824,
+      "F1": 0.9375,
+      "features": {
+        "gt_area_px": 15126,
+        "pred_area_px": 14608,
+        "gt_area_ratio": 0.2308,
+        "pred_area_ratio": 0.2229,
+        "pred_gt_area_ratio": 0.9658,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 28,
+      "fname": "benign (392).png",
+      "case": "benign (392)",
+      "class": "benign",
+      "IoU": 0.6083,
+      "F1": 0.7565,
+      "features": {
+        "gt_area_px": 16663,
+        "pred_area_px": 10251,
+        "gt_area_ratio": 0.2543,
+        "pred_area_ratio": 0.1564,
+        "pred_gt_area_ratio": 0.6152,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 29,
+      "fname": "benign (407).png",
+      "case": "benign (407)",
+      "class": "benign",
+      "IoU": 0.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 23451,
+        "pred_area_px": 1102,
+        "gt_area_ratio": 0.3578,
+        "pred_area_ratio": 0.0168,
+        "pred_gt_area_ratio": 0.047,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 30,
+      "fname": "benign (411).png",
+      "case": "benign (411)",
+      "class": "benign",
+      "IoU": 0.9203,
+      "F1": 0.9585,
+      "features": {
+        "gt_area_px": 7484,
+        "pred_area_px": 7798,
+        "gt_area_ratio": 0.1142,
+        "pred_area_ratio": 0.119,
+        "pred_gt_area_ratio": 1.042,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 31,
+      "fname": "benign (423).png",
+      "case": "benign (423)",
+      "class": "benign",
+      "IoU": 0.7809,
+      "F1": 0.877,
+      "features": {
+        "gt_area_px": 4310,
+        "pred_area_px": 4616,
+        "gt_area_ratio": 0.0658,
+        "pred_area_ratio": 0.0704,
+        "pred_gt_area_ratio": 1.071,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 32,
+      "fname": "benign (432).png",
+      "case": "benign (432)",
+      "class": "benign",
+      "IoU": 0.9506,
+      "F1": 0.9747,
+      "features": {
+        "gt_area_px": 5107,
+        "pred_area_px": 5118,
+        "gt_area_ratio": 0.0779,
+        "pred_area_ratio": 0.0781,
+        "pred_gt_area_ratio": 1.0022,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 33,
+      "fname": "benign (437).png",
+      "case": "benign (437)",
+      "class": "benign",
+      "IoU": 0.7376,
+      "F1": 0.849,
+      "features": {
+        "gt_area_px": 243,
+        "pred_area_px": 247,
+        "gt_area_ratio": 0.0037,
+        "pred_area_ratio": 0.0038,
+        "pred_gt_area_ratio": 1.0165,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 34,
+      "fname": "benign (51).png",
+      "case": "benign (51)",
+      "class": "benign",
+      "IoU": 0.846,
+      "F1": 0.9166,
+      "features": {
+        "gt_area_px": 597,
+        "pred_area_px": 542,
+        "gt_area_ratio": 0.0091,
+        "pred_area_ratio": 0.0083,
+        "pred_gt_area_ratio": 0.9079,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 35,
+      "fname": "benign (60).png",
+      "case": "benign (60)",
+      "class": "benign",
+      "IoU": 0.8584,
+      "F1": 0.9238,
+      "features": {
+        "gt_area_px": 353,
+        "pred_area_px": 303,
+        "gt_area_ratio": 0.0054,
+        "pred_area_ratio": 0.0046,
+        "pred_gt_area_ratio": 0.8584,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 36,
+      "fname": "benign (61).png",
+      "case": "benign (61)",
+      "class": "benign",
+      "IoU": 0.2618,
+      "F1": 0.415,
+      "features": {
+        "gt_area_px": 2845,
+        "pred_area_px": 943,
+        "gt_area_ratio": 0.0434,
+        "pred_area_ratio": 0.0144,
+        "pred_gt_area_ratio": 0.3315,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 37,
+      "fname": "benign (68).png",
+      "case": "benign (68)",
+      "class": "benign",
+      "IoU": 0.9392,
+      "F1": 0.9687,
+      "features": {
+        "gt_area_px": 12956,
+        "pred_area_px": 13495,
+        "gt_area_ratio": 0.1977,
+        "pred_area_ratio": 0.2059,
+        "pred_gt_area_ratio": 1.0416,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 38,
+      "fname": "benign (75).png",
+      "case": "benign (75)",
+      "class": "benign",
+      "IoU": 0.922,
+      "F1": 0.9594,
+      "features": {
+        "gt_area_px": 2343,
+        "pred_area_px": 2218,
+        "gt_area_ratio": 0.0358,
+        "pred_area_ratio": 0.0338,
+        "pred_gt_area_ratio": 0.9466,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 39,
+      "fname": "benign (81).png",
+      "case": "benign (81)",
+      "class": "benign",
+      "IoU": 0.8327,
+      "F1": 0.9087,
+      "features": {
+        "gt_area_px": 1020,
+        "pred_area_px": 864,
+        "gt_area_ratio": 0.0156,
+        "pred_area_ratio": 0.0132,
+        "pred_gt_area_ratio": 0.8471,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 40,
+      "fname": "benign (86).png",
+      "case": "benign (86)",
+      "class": "benign",
+      "IoU": 0.5621,
+      "F1": 0.7197,
+      "features": {
+        "gt_area_px": 458,
+        "pred_area_px": 648,
+        "gt_area_ratio": 0.007,
+        "pred_area_ratio": 0.0099,
+        "pred_gt_area_ratio": 1.4148,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 41,
+      "fname": "benign (87).png",
+      "case": "benign (87)",
+      "class": "benign",
+      "IoU": 0.7889,
+      "F1": 0.882,
+      "features": {
+        "gt_area_px": 1323,
+        "pred_area_px": 1677,
+        "gt_area_ratio": 0.0202,
+        "pred_area_ratio": 0.0256,
+        "pred_gt_area_ratio": 1.2676,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 42,
+      "fname": "benign (94).png",
+      "case": "benign (94)",
+      "class": "benign",
+      "IoU": 0.4645,
+      "F1": 0.6343,
+      "features": {
+        "gt_area_px": 1514,
+        "pred_area_px": 2178,
+        "gt_area_ratio": 0.0231,
+        "pred_area_ratio": 0.0332,
+        "pred_gt_area_ratio": 1.4386,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 43,
+      "fname": "malignant (107).png",
+      "case": "malignant (107)",
+      "class": "malignant",
+      "IoU": 0.0431,
+      "F1": 0.0826,
+      "features": {
+        "gt_area_px": 7970,
+        "pred_area_px": 605,
+        "gt_area_ratio": 0.1216,
+        "pred_area_ratio": 0.0092,
+        "pred_gt_area_ratio": 0.0759,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 44,
+      "fname": "malignant (115).png",
+      "case": "malignant (115)",
+      "class": "malignant",
+      "IoU": 0.7296,
+      "F1": 0.8436,
+      "features": {
+        "gt_area_px": 5327,
+        "pred_area_px": 5315,
+        "gt_area_ratio": 0.0813,
+        "pred_area_ratio": 0.0811,
+        "pred_gt_area_ratio": 0.9977,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 45,
+      "fname": "malignant (121).png",
+      "case": "malignant (121)",
+      "class": "malignant",
+      "IoU": 0.8017,
+      "F1": 0.8899,
+      "features": {
+        "gt_area_px": 863,
+        "pred_area_px": 845,
+        "gt_area_ratio": 0.0132,
+        "pred_area_ratio": 0.0129,
+        "pred_gt_area_ratio": 0.9791,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 46,
+      "fname": "malignant (126).png",
+      "case": "malignant (126)",
+      "class": "malignant",
+      "IoU": 0.7977,
+      "F1": 0.8875,
+      "features": {
+        "gt_area_px": 4587,
+        "pred_area_px": 3963,
+        "gt_area_ratio": 0.07,
+        "pred_area_ratio": 0.0605,
+        "pred_gt_area_ratio": 0.864,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 47,
+      "fname": "malignant (14).png",
+      "case": "malignant (14)",
+      "class": "malignant",
+      "IoU": 0.822,
+      "F1": 0.9023,
+      "features": {
+        "gt_area_px": 10758,
+        "pred_area_px": 12505,
+        "gt_area_ratio": 0.1642,
+        "pred_area_ratio": 0.1908,
+        "pred_gt_area_ratio": 1.1624,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 48,
+      "fname": "malignant (153).png",
+      "case": "malignant (153)",
+      "class": "malignant",
+      "IoU": 0.7628,
+      "F1": 0.8654,
+      "features": {
+        "gt_area_px": 23118,
+        "pred_area_px": 18346,
+        "gt_area_ratio": 0.3528,
+        "pred_area_ratio": 0.2799,
+        "pred_gt_area_ratio": 0.7936,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 49,
+      "fname": "malignant (16).png",
+      "case": "malignant (16)",
+      "class": "malignant",
+      "IoU": 0.5788,
+      "F1": 0.7332,
+      "features": {
+        "gt_area_px": 13290,
+        "pred_area_px": 17142,
+        "gt_area_ratio": 0.2028,
+        "pred_area_ratio": 0.2616,
+        "pred_gt_area_ratio": 1.2898,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 50,
+      "fname": "malignant (165).png",
+      "case": "malignant (165)",
+      "class": "malignant",
+      "IoU": 0.7777,
+      "F1": 0.875,
+      "features": {
+        "gt_area_px": 27680,
+        "pred_area_px": 26592,
+        "gt_area_ratio": 0.4224,
+        "pred_area_ratio": 0.4058,
+        "pred_gt_area_ratio": 0.9607,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 51,
+      "fname": "malignant (183).png",
+      "case": "malignant (183)",
+      "class": "malignant",
+      "IoU": 0.8686,
+      "F1": 0.9297,
+      "features": {
+        "gt_area_px": 14050,
+        "pred_area_px": 12398,
+        "gt_area_ratio": 0.2144,
+        "pred_area_ratio": 0.1892,
+        "pred_gt_area_ratio": 0.8824,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 52,
+      "fname": "malignant (197).png",
+      "case": "malignant (197)",
+      "class": "malignant",
+      "IoU": 0.4542,
+      "F1": 0.6247,
+      "features": {
+        "gt_area_px": 7127,
+        "pred_area_px": 12377,
+        "gt_area_ratio": 0.1087,
+        "pred_area_ratio": 0.1889,
+        "pred_gt_area_ratio": 1.7366,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 53,
+      "fname": "malignant (22).png",
+      "case": "malignant (22)",
+      "class": "malignant",
+      "IoU": 0.7171,
+      "F1": 0.8352,
+      "features": {
+        "gt_area_px": 10071,
+        "pred_area_px": 13151,
+        "gt_area_ratio": 0.1537,
+        "pred_area_ratio": 0.2007,
+        "pred_gt_area_ratio": 1.3058,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 54,
+      "fname": "malignant (23).png",
+      "case": "malignant (23)",
+      "class": "malignant",
+      "IoU": 0.7829,
+      "F1": 0.8782,
+      "features": {
+        "gt_area_px": 21423,
+        "pred_area_px": 21036,
+        "gt_area_ratio": 0.3269,
+        "pred_area_ratio": 0.321,
+        "pred_gt_area_ratio": 0.9819,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 55,
+      "fname": "malignant (29).png",
+      "case": "malignant (29)",
+      "class": "malignant",
+      "IoU": 0.6122,
+      "F1": 0.7594,
+      "features": {
+        "gt_area_px": 11389,
+        "pred_area_px": 17011,
+        "gt_area_ratio": 0.1738,
+        "pred_area_ratio": 0.2596,
+        "pred_gt_area_ratio": 1.4936,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 56,
+      "fname": "malignant (38).png",
+      "case": "malignant (38)",
+      "class": "malignant",
+      "IoU": 0.8445,
+      "F1": 0.9157,
+      "features": {
+        "gt_area_px": 2267,
+        "pred_area_px": 2064,
+        "gt_area_ratio": 0.0346,
+        "pred_area_ratio": 0.0315,
+        "pred_gt_area_ratio": 0.9105,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 57,
+      "fname": "malignant (53).png",
+      "case": "malignant (53)",
+      "class": "malignant",
+      "IoU": 0.7287,
+      "F1": 0.8431,
+      "features": {
+        "gt_area_px": 3892,
+        "pred_area_px": 4093,
+        "gt_area_ratio": 0.0594,
+        "pred_area_ratio": 0.0625,
+        "pred_gt_area_ratio": 1.0516,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 58,
+      "fname": "malignant (59).png",
+      "case": "malignant (59)",
+      "class": "malignant",
+      "IoU": 0.7034,
+      "F1": 0.8259,
+      "features": {
+        "gt_area_px": 15375,
+        "pred_area_px": 21460,
+        "gt_area_ratio": 0.2346,
+        "pred_area_ratio": 0.3275,
+        "pred_gt_area_ratio": 1.3958,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 59,
+      "fname": "malignant (66).png",
+      "case": "malignant (66)",
+      "class": "malignant",
+      "IoU": 0.73,
+      "F1": 0.8439,
+      "features": {
+        "gt_area_px": 3644,
+        "pred_area_px": 3051,
+        "gt_area_ratio": 0.0556,
+        "pred_area_ratio": 0.0466,
+        "pred_gt_area_ratio": 0.8373,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 60,
+      "fname": "malignant (72).png",
+      "case": "malignant (72)",
+      "class": "malignant",
+      "IoU": 0.768,
+      "F1": 0.8688,
+      "features": {
+        "gt_area_px": 25322,
+        "pred_area_px": 22159,
+        "gt_area_ratio": 0.3864,
+        "pred_area_ratio": 0.3381,
+        "pred_gt_area_ratio": 0.8751,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 61,
+      "fname": "malignant (83).png",
+      "case": "malignant (83)",
+      "class": "malignant",
+      "IoU": 0.8549,
+      "F1": 0.9218,
+      "features": {
+        "gt_area_px": 3401,
+        "pred_area_px": 3479,
+        "gt_area_ratio": 0.0519,
+        "pred_area_ratio": 0.0531,
+        "pred_gt_area_ratio": 1.0229,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 62,
+      "fname": "malignant (87).png",
+      "case": "malignant (87)",
+      "class": "malignant",
+      "IoU": 0.933,
+      "F1": 0.9653,
+      "features": {
+        "gt_area_px": 7158,
+        "pred_area_px": 7345,
+        "gt_area_ratio": 0.1092,
+        "pred_area_ratio": 0.1121,
+        "pred_gt_area_ratio": 1.0261,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "medium_lesion"
+      }
+    },
+    {
+      "idx": 63,
+      "fname": "malignant (97).png",
+      "case": "malignant (97)",
+      "class": "malignant",
+      "IoU": 0.7862,
+      "F1": 0.8803,
+      "features": {
+        "gt_area_px": 11925,
+        "pred_area_px": 14480,
+        "gt_area_ratio": 0.182,
+        "pred_area_ratio": 0.2209,
+        "pred_gt_area_ratio": 1.2143,
+        "segmentation_mode": "boundary_error",
+        "size_mode": "large_lesion"
+      }
+    },
+    {
+      "idx": 64,
+      "fname": "normal (102).png",
+      "case": "normal (102)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 65,
+      "fname": "normal (11).png",
+      "case": "normal (11)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 66,
+      "fname": "normal (113).png",
+      "case": "normal (113)",
+      "class": "unknown",
+      "IoU": 0.0,
+      "F1": 0.135,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 4745,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0724,
+        "pred_gt_area_ratio": 4745000000.0,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 67,
+      "fname": "normal (122).png",
+      "case": "normal (122)",
+      "class": "unknown",
+      "IoU": 0.0,
+      "F1": 0.0122,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 403,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0061,
+        "pred_gt_area_ratio": 403000000.0,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 68,
+      "fname": "normal (123).png",
+      "case": "normal (123)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 69,
+      "fname": "normal (127).png",
+      "case": "normal (127)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 70,
+      "fname": "normal (15).png",
+      "case": "normal (15)",
+      "class": "unknown",
+      "IoU": 0.0,
+      "F1": 0.0772,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 2631,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0401,
+        "pred_gt_area_ratio": 2631000000.0,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 71,
+      "fname": "normal (25).png",
+      "case": "normal (25)",
+      "class": "unknown",
+      "IoU": 0.0,
+      "F1": 0.012,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 397,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0061,
+        "pred_gt_area_ratio": 397000000.0,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 72,
+      "fname": "normal (38).png",
+      "case": "normal (38)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 73,
+      "fname": "normal (41).png",
+      "case": "normal (41)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 74,
+      "fname": "normal (49).png",
+      "case": "normal (49)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 75,
+      "fname": "normal (7).png",
+      "case": "normal (7)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 76,
+      "fname": "normal (77).png",
+      "case": "normal (77)",
+      "class": "unknown",
+      "IoU": 0.0,
+      "F1": 0.004,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 132,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.002,
+        "pred_gt_area_ratio": 132000000.0,
+        "segmentation_mode": "over_segmentation",
+        "size_mode": "small_lesion"
+      }
+    },
+    {
+      "idx": 77,
+      "fname": "normal (85).png",
+      "case": "normal (85)",
+      "class": "unknown",
+      "IoU": 1.0,
+      "F1": 0.0,
+      "features": {
+        "gt_area_px": 0,
+        "pred_area_px": 0,
+        "gt_area_ratio": 0.0,
+        "pred_area_ratio": 0.0,
+        "pred_gt_area_ratio": 0.0,
+        "segmentation_mode": "under_segmentation",
+        "size_mode": "small_lesion"
+      }
+    }
+  ]
+}

@@ -46,10 +46,19 @@ class TrainConfig:
         name = self.model
         if self.model == "CMUNeXt-LLM" and self.llm_mode:
             name = f"CMUNeXt-LLM-{self.llm_mode.capitalize()}"
+        elif self.model == "CMUNeXt-LLM-AttnPost" and self.llm_mode:
+            name = f"CMUNeXt-LLM-AttnPost-{self.llm_mode.capitalize()}"
+        elif self.model == "CMUNeXt-LLM-AttnPre" and self.llm_mode:
+            name = f"CMUNeXt-LLM-AttnPre-{self.llm_mode.capitalize()}"
         import os
         return os.path.join(self.results_root, f"{name}_{self.dataset}")
 
     def apply_model_defaults(self):
-        """CMUNeXt-LLM 自动填充 layer。"""
-        if self.model == "CMUNeXt-LLM" and self.llm_mode and self.llm_layer is None:
+        """CMUNeXt-LLM / Attn 变体自动填充 layer。"""
+        llm_models = (
+            "CMUNeXt-LLM",
+            "CMUNeXt-LLM-AttnPost",
+            "CMUNeXt-LLM-AttnPre",
+        )
+        if self.model in llm_models and self.llm_mode and self.llm_layer is None:
             self.llm_layer = LLM_LAYERS[self.llm_mode]

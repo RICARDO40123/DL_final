@@ -40,6 +40,9 @@ def main():
         llm = m.get("llm_mode") or "-"
         if model == "CMUNeXt-LLM" and llm != "-":
             display = f"CMUNeXt-LLM-{llm.capitalize()}"
+        elif model in ("CMUNeXt-LLM-AttnPost", "CMUNeXt-LLM-AttnPre") and llm != "-":
+            suffix = "AttnPost" if model == "CMUNeXt-LLM-AttnPost" else "AttnPre"
+            display = f"CMUNeXt-LLM-{suffix}-{llm.capitalize()}"
         else:
             display = model
         rows.append({

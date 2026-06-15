@@ -14,6 +14,7 @@ from experiments.common.config import TrainConfig
 SUPPORTED_MODELS = [
     "U_Net", "UNetpp", "TransUnet",
     "CMUNeXt", "CMUNeXt-LLM",
+    "CMUNeXt-LLM-AttnPost", "CMUNeXt-LLM-AttnPre",
     # "U_Net-LLM",  # Phase 5 待实现
 ]
 
@@ -69,6 +70,14 @@ def build_model(cfg: TrainConfig):
         if not cfg.llm_mode:
             raise ValueError("CMUNeXt-LLM requires --llm_mode llama|deepseek")
         return build_cmunext_llm(cfg)
+
+    if name in ("CMUNeXt-LLM-AttnPost", "CMUNeXt-LLM-AttnPre"):
+        if not cfg.llm_mode:
+            raise ValueError(f"{name} requires --llm_mode llama|deepseek")
+        from experiments.models.cmunext_llm_attn import build_cmunext_llm_attn
+
+        attn_position = "post" if name == "CMUNeXt-LLM-AttnPost" else "pre"
+        return build_cmunext_llm_attn(cfg, attn_position=attn_position)
 
     if name == "U_Net-LLM":
         raise NotImplementedError(

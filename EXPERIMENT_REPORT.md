@@ -3,7 +3,7 @@
 > 论文：*Pre-trained LLM is a Semantic-Aware and Generalizable Segmentation Booster* (MICCAI 2025)  
 > 项目路径：`/home/Final`  
 > 实验平台：**NVIDIA GeForce RTX 4090（24GB）** @ AutoDL  
-> 最后更新：2026-06-11（主实验 18 组 + BUSI 300 epoch 补充复现 2 组，全部完成）
+> 最后更新：2026-06-14（主实验 + §12 失败分析 + §13 EMCAD 改进代码就绪，改进实验待跑）
 
 ---
 
@@ -289,6 +289,9 @@ DeepSeek 在 2/3 数据集上 IoU 更高，与论文 Table 2 趋势大致一致�
 ├── all_results.csv                 ← 18 行汇总
 ├── CMUNeXt_{BUSI,KvasirSEG,tnscui}/
 ├── CMUNeXt-LLM-Deepseek_{BUSI,KvasirSEG,tnscui}/
+│   └── CMUNeXt-LLM-Deepseek_BUSI/failure_analysis/   ← §12 失败案例分析
+│       ├── failure_analysis.json
+│       └── figures/worst_01_*.png … worst_10_*.png
 ├── CMUNeXt-LLM-Llama_{BUSI,KvasirSEG,tnscui}/
 ├── U_Net_{BUSI,KvasirSEG,tnscui}/
 ├── UNetpp_{BUSI,KvasirSEG,tnscui}/
@@ -323,6 +326,8 @@ python experiments/collect_results.py --results_root results_300ep # 300 epoch
 | 5 | U_Net-LLM（论文 Table 1 扩展，可选） | 未做 |
 | 6 | 多 seed 平均（提升结论可靠性） | 未做 |
 | 7 | 300 epoch 对照实验（BUSI，CMUNeXt + LLaMA） | **已完成**（§11） |
+| 8 | BUSI 失败案例分析（CMUNeXt + DeepSeek，Top 10） | **已完成**（§12） |
+| 9 | EMCAD 双顺序改进（AttnPost / AttnPre × BUSI） | **代码就绪**，实验待跑（§13） |
 
 ---
 
@@ -393,6 +398,258 @@ python experiments/collect_results.py --results_root $RESULTS
 
 ---
 
+## 12. 问题发现与分析（BUSI + CMUNeXt + DeepSeek）
+
+> 对应作业第 3 部分。分析对象为本实验 BUSI test 集上 IoU 最高的 CMUNeXt + DeepSeek 模型（`results/CMUNeXt-LLM-Deepseek_BUSI/best.pth`，test IoU = 0.6889）。改进策略由作者另行撰写，本节不涉及。
+
+### 12.1 分析方法
+
+- **模型**：CMUNeXt + DeepSeek（layer 27，100 epoch）
+- **数据**：BUSI test 集，共 78 张（benign 43 / malignant 21 / normal 14）
+- **指标**：逐样本 IoU、F1；按 IoU 升序取 **Bottom 10**
+- **可视化**：每张样本输出四联图（原图 / GT / 预测 / 叠加，红=GT、绿=Pred、黄=重叠）
+- **补充对比**：同一样本在 CMUNeXt baseline 上的 IoU；对 Top 10 做高斯噪声与亮度扰动鲁棒性测试
+- **脚本与结果**：`experiments/analyze_failures.py` → `results/CMUNeXt-LLM-Deepseek_BUSI/failure_analysis/`
+
+```bash
+MPLBACKEND=Agg python experiments/analyze_failures.py \
+  --ckpt results/CMUNeXt-LLM-Deepseek_BUSI/best.pth \
+  --llm_mode deepseek \
+  --compare_ckpt results/CMUNeXt_BUSI/best.pth \
+  --compare_model CMUNeXt \
+  --robustness --gpu 0
+```
+
+### 12.2 Top 10 失败样本概览
+
+逐样本平均 IoU = **0.6686**（与整集 batch 评估 0.6889 接近）。Bottom 10 的 IoU 为：
+
+**[0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.2128]**
+
+其中 **9/10 样本 IoU 为 0**，说明最差样本并非「略差」，而是完全失败或严重错位。
+
+| 排名 | 样本 | 类别 | IoU | F1 | 失败类型 | baseline IoU |
+|------|------|------|-----|-----|----------|--------------|
+| 1 | benign (116) | benign | 0.0000 | 0.0000 | 完全漏检（小病灶） | 0.0000 |
+| 2 | benign (212) | benign | 0.0000 | 0.0000 | 完全漏检（中等病灶） | 0.0000 |
+| 3 | benign (407) | benign | 0.0000 | 0.0000 | 目标错位（大病灶） | 0.0031 |
+| 4 | normal (113) | normal | 0.0000 | 0.1151 | 假阳性 | 0.0000 |
+| 5 | normal (122) | normal | 0.0000 | 0.0124 | 假阳性 | 0.0000 |
+| 6 | normal (25) | normal | 0.0000 | 0.0127 | 假阳性 | 0.0000 |
+| 7 | normal (38) | normal | 0.0000 | 0.0339 | 假阳性 | **1.0000** |
+| 8 | normal (77) | normal | 0.0000 | 0.0358 | 假阳性 | 0.0000 |
+| 9 | normal (85) | normal | 0.0000 | 0.0470 | 假阳性 | **1.0000** |
+| 10 | malignant (107) | malignant | 0.2128 | 0.3510 | 边界欠分割 | 0.0896 |
+
+**类别分布对比：**
+
+| | test 全集 (78) | Top 10 最差 |
+|--|----------------|-------------|
+| benign | 43 (55%) | 3 (30%) |
+| malignant | 21 (27%) | 1 (10%) |
+| normal | 14 (18%) | **6 (60%)** |
+
+normal 样本仅占 test 集 18%，却占 Top 10 的 60%，是失败案例最集中的来源。
+
+**失败模式统计（Top 10）：**
+
+| 模式 | 数量 | 含义 |
+|------|------|------|
+| over_segmentation（过分割/假阳性） | 6 | GT 为空或预测远大于 GT |
+| under_segmentation（欠分割/漏检） | 3 | 预测为空或远小于 GT |
+| boundary_error（边界偏差） | 1 | 有重叠但边界严重不准 |
+
+可视化图保存在 `failure_analysis/figures/worst_01_*.png` … `worst_10_*.png`。
+
+### 12.3 失败模式一：normal 样本假阳性（6/10）
+
+**现象：** GT 为全黑（无病灶），模型却在组织暗区、阴影或纹理复杂处预测出白色 mask，IoU 恒为 0。
+
+**代表样本：**
+
+- **normal (113)**：预测区域约占图幅 6.1%，叠加在右侧低回声阴影区。
+- **normal (122)、normal (25)**：小点状假阳性（预测面积 0.6% 左右），对应图中小暗斑。
+- **normal (38)、normal (85)**：较大假阳性块；baseline 在这两张上 IoU = **1.0**（正确输出空 mask），DeepSeek 反而产生误检——**LLM 分支在此引入了额外假阳性**。
+- **normal (77)**：假阳性落在右下低回声区；baseline 同样失败（IoU = 0）。
+
+**可能原因（结合超声成像特点）：**
+
+1. BUSI 中 normal 与 benign/malignant 共用同一分割框架，模型倾向于「见到暗区就分割」，缺乏「无病灶」的显式约束。
+2. 超声固有的 **后方声影、侧方阴影** 与 **低回声脂肪/腺体** 在灰度上与病灶相似，CNN+LLM 难以仅凭纹理区分。
+3. BCEDiceLoss 在 GT 为空的 normal 样本上梯度信号弱，模型未充分学习抑制背景误激活。
+
+### 12.4 失败模式二：benign 样本漏检与错位（3/10）
+
+**#1 benign (116) — 小病灶完全漏检**
+
+- GT 面积仅占 1.2%（792 px），预测为空。
+- 病灶体积小、边界与周围组织对比度低，模型未激活任何前景像素。
+- baseline 同样 IoU = 0，属于 **样本固有难度**，非 LLM 特有。
+
+**#2 benign (212) — 中等病灶完全漏检**
+
+- GT 面积 8.5%（5553 px），形态呈横向椭圆，预测仍为空。
+- 病灶尺寸并不小，说明问题不仅是「目标太小」，而是 **回声特征与背景混淆** 导致模型完全未响应。
+- baseline IoU = 0，同为固有难度。
+
+**#3 benign (407) — 大病灶目标错位**
+
+- GT 为下方大低回声区（占 35.8%），模型却在 **左上方小暗区** 产生预测（仅占 1.6%），IoU = 0。
+- 图内存在多个低回声结构（大病灶 + 上方小结构），模型 **锁定了错误目标**。
+- baseline IoU 仅 0.0031，同样严重失败；DeepSeek 未改善此类多目标混淆。
+
+### 12.5 失败模式三：malignant 边界欠分割（#10）
+
+**malignant (107) — Top 10 中唯一 IoU > 0 的样本**
+
+- IoU = **0.2128**，F1 = 0.3510；GT 为横向不规则恶性病灶，预测区域偏小且偏竖直。
+- 叠加图显示：大量 GT 区域（红色）未被覆盖，存在明显 **欠分割**；预测底部略有假阳性（绿色）。
+- 与 baseline（IoU = 0.0896）相比，DeepSeek **略好**（+12.3 pp），说明 LLM 对复杂恶性边界有一定帮助，但仍远未达标。
+- 恶性病灶边界 **分叶、毛刺** 在超声中常不清晰，256×256 下采样进一步损失细节。
+
+### 12.6 跨模型对比（DeepSeek vs CMUNeXt baseline）
+
+| 对比维度 | 观察 |
+|----------|------|
+| Top 10 中 baseline 同样 IoU=0 | 7/10 样本两者均完全失败 → 多数为难样本，非 LLM 独有 |
+| normal (38)、normal (85) | baseline IoU=1.0，DeepSeek IoU=0 → **LLM 使 normal 假阳性恶化** |
+| benign (407) | 两者均 ≈0，LLM 未带来增益 |
+| malignant (107) | DeepSeek 0.2128 > baseline 0.0896 → LLM 在复杂恶性边界上略优 |
+
+**小结：** LLM 并未系统性解决最难样本；在 normal 假阳性上甚至劣于 baseline，与 §7.1 中「LLM 增益不稳定」的结论一致。
+
+### 12.7 鲁棒性补充测试
+
+对 Top 10 施加 **高斯噪声**（var 20–40）与 **亮度/对比度 ±20%** 扰动，观察 IoU 变化：
+
+| 样本 | clean IoU | 噪声 ΔIoU | 亮度 ΔIoU | 说明 |
+|------|-----------|-----------|-----------|------|
+| benign (116)~(212) | 0 | 0 | 0 | 完全失败，扰动无影响 |
+| benign (407) | 0 | 0 | 0 | 同上 |
+| normal (113)~(85) | 0 | 0 | 0 | 假阳性稳定存在，扰动未消除 |
+| malignant (107) | 0.2128 | −0.0081 | **+0.2606** | 亮度扰动后 IoU 升至 0.47，说明预测对 **强度分布高度敏感** |
+
+**鲁棒性结论：**
+
+1. 9 个 IoU=0 的样本在噪声/亮度扰动下 **仍为 0**，失败模式稳定，非偶然波动。
+2. malignant (107) 对亮度扰动异常敏感（IoU 0.21 → 0.47），提示模型可能依赖 **绝对灰度阈值** 而非稳定边界特征，泛化性存疑。
+3. 整体而言，模型在成像质量变化下的表现 **不够鲁棒**，尤其 normal 假阳性不会因轻微扰动而自行消失。
+
+### 12.8 综合问题归纳
+
+结合 Top 10 可视化与上述分析，CMUNeXt + DeepSeek 在 BUSI 上的主要问题可归纳为：
+
+1. **normal 样本假阳性突出**：占最差样本 60%，部分 case 上 LLM 劣于 baseline，是拉低整体 IoU 的重要因素之一。
+2. **小/中尺寸 benign 完全漏检**：回声对比度低时模型「零响应」，与病灶大小无简单对应关系。
+3. **多低回声结构时的目标混淆**：大图内存在多个暗区时，模型易锁定错误区域。
+4. **恶性病灶边界欠分割**：不规则边界难以精确覆盖，LLM 仅带来有限改善。
+5. **对成像参数敏感**：亮度变化可显著改变预测，鲁棒性不足。
+
+上述问题与 BUSI 超声数据 **类间灰度重叠大、normal 样本无显式负样本学习、分辨率有限** 等固有难点相符；亦解释为何 §5 中 DeepSeek 虽为 BUSI 最优（0.6889），但与 U_Net（0.6734）差距仅 1.55 pp——**最难样本上两类模型均大量失效**。
+
+---
+
+## 13. 改进提案：EMCAD 注意力（双顺序消融）
+
+> 对应作业 §4。原文 [`LLM4Seg/network/`](Final/LLM4Seg/network/) **未修改**；改进代码在 [`experiments/models/cmunext_llm_attn.py`](Final/experiments/models/cmunext_llm_attn.py)，结果目录 [`results_improvement/`](Final/results_improvement/)（与 `results/` 隔离）。
+
+### 13.1 动机（对应 §12）
+
+| §12 问题 | 改进思路 |
+|----------|----------|
+| normal 假阳性（6/10） | SAB 抑制空间误激活；Pre-LLM 顺序在 LLM 前降噪 |
+| benign 漏检/错位（3/10） | CAB 强化病灶相关通道 |
+| 恶性边界欠分割（1/10） | Post-LLM 顺序在语义增强后 refine 瓶颈特征 |
+
+为对比插入顺序影响，实现 **AttnPost**（LLM → EMCAD）与 **AttnPre**（EMCAD → LLM）两个变体。
+
+### 13.2 实现说明
+
+**EMCAD 结构**（CAB + SAB，输出 `x * CAB(x) * SAB(x)`）：
+
+- **CAB**：通道注意力（AdaptiveAvg/MaxPool + 1×1 conv）
+- **SAB**：空间注意力（通道维 avg/max concat + 7×7 conv）
+
+**数据流：**
+
+```
+AttnPost: encoder5 → llm4seg → EMCAD(256) → decoder
+AttnPre:  encoder5 → EMCAD(256) → llm4seg → decoder
+```
+
+**注册模型名：**
+
+| 模型 | attn_position | 结果目录 |
+|------|---------------|----------|
+| `CMUNeXt-LLM-AttnPost` | post | `results_improvement/CMUNeXt-LLM-AttnPost-Deepseek_BUSI/` |
+| `CMUNeXt-LLM-AttnPre` | pre | `results_improvement/CMUNeXt-LLM-AttnPre-Deepseek_BUSI/` |
+
+**训练设定**（与 baseline 对称）：BUSI，100 epoch，seed=41，SGD lr=0.01，batch=8，256×256，BCEDiceLoss，DeepSeek layer 27，**从头训练**（含 EMCAD 随机初始化）。
+
+### 13.3 运行命令
+
+```bash
+conda activate llm4seg
+cd /home/Final
+
+# 一键：AttnPost + AttnPre 各 train + test eval + 汇总 CSV
+bash experiments/scripts/run_improvement_busi.sh
+
+# 可选：两变体 failure analysis（对比 baseline Top10）
+bash experiments/scripts/run_improvement_failure_analysis.sh
+```
+
+单变体手动示例：
+
+```bash
+RESULTS=/home/Final/results_improvement
+
+python experiments/train.py --model CMUNeXt-LLM-AttnPost --dataset BUSI \
+  --llm_mode deepseek --epochs 100 --results_root $RESULTS --gpu 0
+python experiments/eval.py --model CMUNeXt-LLM-AttnPost --dataset BUSI \
+  --llm_mode deepseek \
+  --ckpt $RESULTS/CMUNeXt-LLM-AttnPost-Deepseek_BUSI/best.pth \
+  --results_root $RESULTS --split test --gpu 0
+```
+
+### 13.4 实验对比表（跑完后填入）
+
+| 模型 | 插入顺序 | test IoU | test F1 | 备注 |
+|------|----------|----------|---------|------|
+| CMUNeXt + DeepSeek（baseline） | 无 EMCAD | **0.6889** | 0.6641 | `results/` |
+| + EMCAD **AttnPost** | LLM → EMCAD → dec | *待跑* | *待跑* | `results_improvement/` |
+| + EMCAD **AttnPre** | EMCAD → LLM → dec | *待跑* | *待跑* | `results_improvement/` |
+
+汇总文件：`results_improvement/all_results.csv`（跑完后 2 行）。
+
+### 13.5 顺序消融与结果分析（跑完后撰写）
+
+**对比维度：**
+
+1. **整体 IoU/F1**：AttnPost vs AttnPre vs baseline 0.6889
+2. **normal 假阳性**：对两变体各跑 `analyze_failures.py`，看 Top10 中 `normal (*)` 数量是否少于 baseline 的 6/10
+3. **AttnPost vs AttnPre**：若 Pre 在 normal 上更好、Post 在 malignant 边界上更好，则与 §12 假设一致
+
+**分析框架（无论结果好坏均可写）：**
+
+- **若 IoU 上升**：EMCAD 在瓶颈层抑制背景 / 强化病灶通道；Pre 或 Post 中更优者与失败模式对应
+- **若 IoU 不变或下降**：100 epoch 内 EMCAD 与冻结 LLM 未充分协同；BCEDiceLoss 对 GT 为空样本约束弱；AttnPre 改变 LLM 输入分布导致收敛更难
+
+> 改进策略的详细论述由作者自行补充于本节或独立小节。
+
+### 13.6 交付文件索引
+
+```
+experiments/models/cmunext_llm_attn.py          # CAB/SAB/EMCAD + wrapper
+experiments/models/__init__.py                  # 注册 AttnPost / AttnPre
+experiments/common/config.py                    # result_dir 命名
+experiments/scripts/run_improvement_busi.sh     # 主实验脚本
+experiments/scripts/run_improvement_failure_analysis.sh  # 可选失败分析
+results_improvement/                            # 改进实验输出（跑后出现）
+```
+
+---
+
 ## 附录：实验命令
 
 ```bash
@@ -417,4 +674,16 @@ python experiments/collect_results.py
 
 # BUSI 300 epoch 补充复现（结果在 results_300ep/，见 §11）
 bash experiments/scripts/run_busi_300ep.sh
+
+# BUSI 失败案例分析（见 §12）
+MPLBACKEND=Agg python experiments/analyze_failures.py \
+  --ckpt results/CMUNeXt-LLM-Deepseek_BUSI/best.pth \
+  --llm_mode deepseek \
+  --compare_ckpt results/CMUNeXt_BUSI/best.pth \
+  --compare_model CMUNeXt \
+  --robustness --gpu 0
+
+# §13 EMCAD 改进实验（结果在 results_improvement/）
+bash experiments/scripts/run_improvement_busi.sh
+bash experiments/scripts/run_improvement_failure_analysis.sh  # 可选
 ```

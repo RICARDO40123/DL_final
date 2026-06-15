@@ -1,0 +1,11 @@
+{
+  "model": "CMUNeXt-LLM-AttnPre",
+  "llm_mode": "deepseek",
+  "dataset": "BUSI",
+  "split": "test",
+  "epochs": 100,
+  "IoU": 0.6958,
+  "F1": 0.6514,
+  "num_samples": 78,
+  "ckpt": "/home/Final/results_improvement/CMUNeXt-LLM-AttnPre-Deepseek_BUSI/best.pth"
+}

@@ -1,0 +1,242 @@
+Config: TrainConfig(model='CMUNeXt-LLM-AttnPost', dataset='BUSI', data_root='/home/Final/data', results_root='/home/Final/results_improvement', img_size=256, batch_size=8, epochs=100, base_lr=0.01, momentum=0.9, weight_decay=0.0001, seed=41, num_workers=4, llm_mode='deepseek', llm_layer=27, llm_unfreeze=False, llm_need_init=False, gpu=0)
+Train samples: 624, Val samples: 78
+78 iterations/epoch, 100 epochs
+epoch [0/100] train_loss: 1.1032 train_iou: 0.1458 val_loss: 1.0403 val_iou: 0.1667 val_f1: 0.0001
+=> saved best model (val_iou=0.1667)
+epoch [1/100] train_loss: 0.8936 train_iou: 0.2880 val_loss: 0.9300 val_iou: 0.2016 val_f1: 0.3199
+=> saved best model (val_iou=0.2016)
+epoch [2/100] train_loss: 0.7903 train_iou: 0.3370 val_loss: 0.8158 val_iou: 0.2615 val_f1: 0.3838
+=> saved best model (val_iou=0.2615)
+epoch [3/100] train_loss: 0.7374 train_iou: 0.3572 val_loss: 0.7293 val_iou: 0.3512 val_f1: 0.4324
+=> saved best model (val_iou=0.3512)
+epoch [4/100] train_loss: 0.7218 train_iou: 0.3703 val_loss: 0.6984 val_iou: 0.3418 val_f1: 0.4566
+Config: TrainConfig(model='CMUNeXt-LLM-AttnPost', dataset='BUSI', data_root='/home/Final/data', results_root='/home/Final/results_improvement', img_size=256, batch_size=8, epochs=100, base_lr=0.01, momentum=0.9, weight_decay=0.0001, seed=41, num_workers=4, llm_mode='deepseek', llm_layer=27, llm_unfreeze=False, llm_need_init=False, gpu=0)
+Train samples: 624, Val samples: 78
+78 iterations/epoch, 100 epochs
+epoch [5/100] train_loss: 0.6599 train_iou: 0.3967 val_loss: 0.6490 val_iou: 0.4612 val_f1: 0.4770
+=> saved best model (val_iou=0.4612)
+epoch [0/100] train_loss: 1.1092 train_iou: 0.1414 val_loss: 1.0436 val_iou: 0.0572 val_f1: 0.0348
+epoch [6/100] train_loss: 0.6194 train_iou: 0.4180 val_loss: 0.6318 val_iou: 0.4337 val_f1: 0.4890
+=> saved best model (val_iou=0.0572)
+epoch [7/100] train_loss: 0.6090 train_iou: 0.4351 val_loss: 0.6667 val_iou: 0.3908 val_f1: 0.4676
+epoch [1/100] train_loss: 0.9090 train_iou: 0.2692 val_loss: 1.1406 val_iou: 0.1531 val_f1: 0.2865
+=> saved best model (val_iou=0.1531)
+epoch [8/100] train_loss: 0.6043 train_iou: 0.4429 val_loss: 0.6712 val_iou: 0.3673 val_f1: 0.4518
+epoch [2/100] train_loss: 0.8057 train_iou: 0.3311 val_loss: 0.7783 val_iou: 0.2971 val_f1: 0.3909
+=> saved best model (val_iou=0.2971)
+epoch [9/100] train_loss: 0.6352 train_iou: 0.4096 val_loss: 0.6289 val_iou: 0.3894 val_f1: 0.4892
+epoch [3/100] train_loss: 0.7482 train_iou: 0.3603 val_loss: 0.6964 val_iou: 0.4039 val_f1: 0.4541
+=> saved best model (val_iou=0.4039)
+epoch [10/100] train_loss: 0.5742 train_iou: 0.4515 val_loss: 0.5794 val_iou: 0.4262 val_f1: 0.5211
+epoch [4/100] train_loss: 0.7086 train_iou: 0.3854 val_loss: 0.6365 val_iou: 0.4025 val_f1: 0.4735
+epoch [11/100] train_loss: 0.6003 train_iou: 0.4325 val_loss: 0.7057 val_iou: 0.3693 val_f1: 0.4202
+epoch [5/100] train_loss: 0.6718 train_iou: 0.3978 val_loss: 0.7105 val_iou: 0.3373 val_f1: 0.4693
+epoch [6/100] train_loss: 0.6465 train_iou: 0.4056 val_loss: 0.6402 val_iou: 0.3993 val_f1: 0.5091
+epoch [12/100] train_loss: 0.5878 train_iou: 0.4462 val_loss: 0.5773 val_iou: 0.4633 val_f1: 0.5182
+=> saved best model (val_iou=0.4633)
+epoch [7/100] train_loss: 0.6073 train_iou: 0.4411 val_loss: 0.6612 val_iou: 0.3912 val_f1: 0.4928
+epoch [13/100] train_loss: 0.5576 train_iou: 0.4671 val_loss: 0.5571 val_iou: 0.4452 val_f1: 0.5444
+epoch [8/100] train_loss: 0.6536 train_iou: 0.4096 val_loss: 0.7246 val_iou: 0.4544 val_f1: 0.3973
+=> saved best model (val_iou=0.4544)
+epoch [14/100] train_loss: 0.5209 train_iou: 0.5029 val_loss: 0.5808 val_iou: 0.4483 val_f1: 0.5394
+epoch [9/100] train_loss: 0.6020 train_iou: 0.4385 val_loss: 0.6094 val_iou: 0.5039 val_f1: 0.4973
+=> saved best model (val_iou=0.5039)
+epoch [15/100] train_loss: 0.5626 train_iou: 0.4781 val_loss: 0.5431 val_iou: 0.5142 val_f1: 0.5472
+=> saved best model (val_iou=0.5142)
+epoch [10/100] train_loss: 0.5759 train_iou: 0.4577 val_loss: 0.5763 val_iou: 0.5227 val_f1: 0.5078
+=> saved best model (val_iou=0.5227)
+epoch [16/100] train_loss: 0.5340 train_iou: 0.4914 val_loss: 0.5356 val_iou: 0.4927 val_f1: 0.5451
+epoch [11/100] train_loss: 0.5527 train_iou: 0.4836 val_loss: 0.5303 val_iou: 0.5233 val_f1: 0.5743
+=> saved best model (val_iou=0.5233)
+epoch [17/100] train_loss: 0.5200 train_iou: 0.5025 val_loss: 0.5214 val_iou: 0.4836 val_f1: 0.5717
+epoch [12/100] train_loss: 0.5365 train_iou: 0.4816 val_loss: 0.5176 val_iou: 0.4826 val_f1: 0.5709
+epoch [18/100] train_loss: 0.5042 train_iou: 0.5130 val_loss: 0.5348 val_iou: 0.4890 val_f1: 0.5836
+epoch [13/100] train_loss: 0.5415 train_iou: 0.4712 val_loss: 0.5809 val_iou: 0.4749 val_f1: 0.5507
+epoch [19/100] train_loss: 0.4944 train_iou: 0.5218 val_loss: 0.5238 val_iou: 0.4889 val_f1: 0.5848
+epoch [14/100] train_loss: 0.5192 train_iou: 0.5047 val_loss: 0.6001 val_iou: 0.4510 val_f1: 0.5666
+epoch [20/100] train_loss: 0.4841 train_iou: 0.5410 val_loss: 0.5149 val_iou: 0.4983 val_f1: 0.5698
+epoch [15/100] train_loss: 0.5229 train_iou: 0.4930 val_loss: 0.4946 val_iou: 0.5293 val_f1: 0.5948
+epoch [21/100] train_loss: 0.4871 train_iou: 0.5346 val_loss: 0.5391 val_iou: 0.4802 val_f1: 0.5753
+=> saved best model (val_iou=0.5293)
+epoch [16/100] train_loss: 0.5075 train_iou: 0.4908 val_loss: 0.6263 val_iou: 0.3793 val_f1: 0.4412
+epoch [22/100] train_loss: 0.4710 train_iou: 0.5310 val_loss: 0.5111 val_iou: 0.5130 val_f1: 0.5733
+epoch [17/100] train_loss: 0.5103 train_iou: 0.5054 val_loss: 0.5055 val_iou: 0.5090 val_f1: 0.5790
+epoch [23/100] train_loss: 0.4676 train_iou: 0.5434 val_loss: 0.4867 val_iou: 0.5731 val_f1: 0.5830
+=> saved best model (val_iou=0.5731)
+epoch [18/100] train_loss: 0.4933 train_iou: 0.5113 val_loss: 0.5132 val_iou: 0.5087 val_f1: 0.6036
+epoch [24/100] train_loss: 0.4750 train_iou: 0.5301 val_loss: 0.5147 val_iou: 0.4924 val_f1: 0.5880
+epoch [19/100] train_loss: 0.4952 train_iou: 0.5141 val_loss: 0.5279 val_iou: 0.4908 val_f1: 0.5949
+epoch [25/100] train_loss: 0.4662 train_iou: 0.5307 val_loss: 0.4841 val_iou: 0.5323 val_f1: 0.6015
+epoch [20/100] train_loss: 0.4763 train_iou: 0.5414 val_loss: 0.5416 val_iou: 0.4877 val_f1: 0.5451
+epoch [26/100] train_loss: 0.4560 train_iou: 0.5628 val_loss: 0.4738 val_iou: 0.5375 val_f1: 0.5983
+epoch [21/100] train_loss: 0.4873 train_iou: 0.5266 val_loss: 0.5078 val_iou: 0.5592 val_f1: 0.5789
+epoch [27/100] train_loss: 0.4533 train_iou: 0.5610 val_loss: 0.4739 val_iou: 0.5703 val_f1: 0.6092
+=> saved best model (val_iou=0.5592)
+epoch [28/100] train_loss: 0.4533 train_iou: 0.5549 val_loss: 0.4862 val_iou: 0.5267 val_f1: 0.6112
+epoch [22/100] train_loss: 0.4883 train_iou: 0.5216 val_loss: 0.4919 val_iou: 0.5034 val_f1: 0.5985
+epoch [23/100] train_loss: 0.4662 train_iou: 0.5391 val_loss: 0.4700 val_iou: 0.5410 val_f1: 0.6071
+epoch [29/100] train_loss: 0.4404 train_iou: 0.5686 val_loss: 0.4800 val_iou: 0.5280 val_f1: 0.5818
+epoch [24/100] train_loss: 0.4698 train_iou: 0.5473 val_loss: 0.4878 val_iou: 0.5114 val_f1: 0.6178
+epoch [30/100] train_loss: 0.4355 train_iou: 0.5753 val_loss: 0.4766 val_iou: 0.5324 val_f1: 0.6214
+epoch [31/100] train_loss: 0.4394 train_iou: 0.5762 val_loss: 0.4983 val_iou: 0.5016 val_f1: 0.5916
+epoch [25/100] train_loss: 0.4833 train_iou: 0.5228 val_loss: 0.5190 val_iou: 0.5013 val_f1: 0.5738
+epoch [32/100] train_loss: 0.4457 train_iou: 0.5521 val_loss: 0.4543 val_iou: 0.5671 val_f1: 0.6249
+epoch [26/100] train_loss: 0.4746 train_iou: 0.5441 val_loss: 0.4608 val_iou: 0.5768 val_f1: 0.6132
+=> saved best model (val_iou=0.5768)
+epoch [33/100] train_loss: 0.4414 train_iou: 0.5634 val_loss: 0.4587 val_iou: 0.5822 val_f1: 0.6198
+epoch [27/100] train_loss: 0.4521 train_iou: 0.5604 val_loss: 0.4815 val_iou: 0.5591 val_f1: 0.5971
+=> saved best model (val_iou=0.5822)
+epoch [28/100] train_loss: 0.4555 train_iou: 0.5469 val_loss: 0.4705 val_iou: 0.5337 val_f1: 0.6279
+epoch [34/100] train_loss: 0.4320 train_iou: 0.5793 val_loss: 0.4596 val_iou: 0.5504 val_f1: 0.6146
+epoch [35/100] train_loss: 0.4300 train_iou: 0.5664 val_loss: 0.4588 val_iou: 0.5716 val_f1: 0.6297
+epoch [29/100] train_loss: 0.4445 train_iou: 0.5593 val_loss: 0.4752 val_iou: 0.5965 val_f1: 0.6013
+=> saved best model (val_iou=0.5965)
+epoch [36/100] train_loss: 0.4364 train_iou: 0.5871 val_loss: 0.4751 val_iou: 0.5426 val_f1: 0.6395
+epoch [30/100] train_loss: 0.4277 train_iou: 0.5829 val_loss: 0.4424 val_iou: 0.5516 val_f1: 0.6298
+epoch [37/100] train_loss: 0.4331 train_iou: 0.5854 val_loss: 0.4436 val_iou: 0.5515 val_f1: 0.6263
+epoch [31/100] train_loss: 0.4411 train_iou: 0.5638 val_loss: 0.4555 val_iou: 0.5544 val_f1: 0.6406
+epoch [38/100] train_loss: 0.4177 train_iou: 0.6147 val_loss: 0.4619 val_iou: 0.5780 val_f1: 0.6136
+epoch [32/100] train_loss: 0.4376 train_iou: 0.5561 val_loss: 0.4640 val_iou: 0.5437 val_f1: 0.6361
+epoch [39/100] train_loss: 0.4193 train_iou: 0.6004 val_loss: 0.4674 val_iou: 0.5413 val_f1: 0.6327
+epoch [33/100] train_loss: 0.4383 train_iou: 0.5814 val_loss: 0.4646 val_iou: 0.5534 val_f1: 0.6529
+epoch [40/100] train_loss: 0.4070 train_iou: 0.6162 val_loss: 0.4379 val_iou: 0.5710 val_f1: 0.6543
+epoch [34/100] train_loss: 0.4331 train_iou: 0.5767 val_loss: 0.4492 val_iou: 0.5748 val_f1: 0.6325
+epoch [41/100] train_loss: 0.4112 train_iou: 0.6104 val_loss: 0.4341 val_iou: 0.6031 val_f1: 0.6455
+=> saved best model (val_iou=0.6031)
+epoch [35/100] train_loss: 0.4293 train_iou: 0.5832 val_loss: 0.4585 val_iou: 0.5502 val_f1: 0.6413
+epoch [42/100] train_loss: 0.3975 train_iou: 0.6248 val_loss: 0.4408 val_iou: 0.6226 val_f1: 0.6367
+=> saved best model (val_iou=0.6226)
+epoch [36/100] train_loss: 0.4342 train_iou: 0.5856 val_loss: 0.4801 val_iou: 0.5497 val_f1: 0.6437
+epoch [43/100] train_loss: 0.4079 train_iou: 0.5999 val_loss: 0.4456 val_iou: 0.5914 val_f1: 0.6296
+epoch [37/100] train_loss: 0.4451 train_iou: 0.5655 val_loss: 0.4581 val_iou: 0.5508 val_f1: 0.6257
+epoch [44/100] train_loss: 0.4022 train_iou: 0.6262 val_loss: 0.4423 val_iou: 0.5649 val_f1: 0.6317
+epoch [38/100] train_loss: 0.4298 train_iou: 0.5783 val_loss: 0.4654 val_iou: 0.5328 val_f1: 0.6183
+epoch [45/100] train_loss: 0.3953 train_iou: 0.6274 val_loss: 0.4328 val_iou: 0.5858 val_f1: 0.6323
+epoch [39/100] train_loss: 0.4300 train_iou: 0.5934 val_loss: 0.5023 val_iou: 0.5123 val_f1: 0.6016
+epoch [46/100] train_loss: 0.3892 train_iou: 0.6323 val_loss: 0.4345 val_iou: 0.6098 val_f1: 0.6328
+epoch [40/100] train_loss: 0.4262 train_iou: 0.5958 val_loss: 0.4389 val_iou: 0.5683 val_f1: 0.6300
+epoch [47/100] train_loss: 0.3916 train_iou: 0.6414 val_loss: 0.4566 val_iou: 0.5776 val_f1: 0.6335
+epoch [41/100] train_loss: 0.4060 train_iou: 0.6241 val_loss: 0.4694 val_iou: 0.5416 val_f1: 0.6125
+epoch [48/100] train_loss: 0.4088 train_iou: 0.6048 val_loss: 0.4474 val_iou: 0.5834 val_f1: 0.6160
+epoch [42/100] train_loss: 0.4121 train_iou: 0.6074 val_loss: 0.4566 val_iou: 0.5410 val_f1: 0.6312
+epoch [49/100] train_loss: 0.3881 train_iou: 0.6461 val_loss: 0.4410 val_iou: 0.5541 val_f1: 0.6288
+epoch [43/100] train_loss: 0.4135 train_iou: 0.5963 val_loss: 0.4468 val_iou: 0.5739 val_f1: 0.6209
+epoch [50/100] train_loss: 0.3800 train_iou: 0.6479 val_loss: 0.4447 val_iou: 0.5926 val_f1: 0.6079
+epoch [44/100] train_loss: 0.3957 train_iou: 0.6447 val_loss: 0.4406 val_iou: 0.5810 val_f1: 0.6515
+epoch [51/100] train_loss: 0.3922 train_iou: 0.6439 val_loss: 0.4393 val_iou: 0.6205 val_f1: 0.6292
+epoch [45/100] train_loss: 0.4019 train_iou: 0.6125 val_loss: 0.4709 val_iou: 0.5479 val_f1: 0.6216
+epoch [52/100] train_loss: 0.3778 train_iou: 0.6763 val_loss: 0.4457 val_iou: 0.5700 val_f1: 0.6356
+epoch [46/100] train_loss: 0.4067 train_iou: 0.6117 val_loss: 0.4313 val_iou: 0.5806 val_f1: 0.6470
+epoch [53/100] train_loss: 0.3902 train_iou: 0.6528 val_loss: 0.4537 val_iou: 0.5578 val_f1: 0.6143
+epoch [47/100] train_loss: 0.3996 train_iou: 0.6121 val_loss: 0.4394 val_iou: 0.5837 val_f1: 0.6501
+epoch [54/100] train_loss: 0.3915 train_iou: 0.6208 val_loss: 0.4371 val_iou: 0.5656 val_f1: 0.6422
+epoch [48/100] train_loss: 0.3939 train_iou: 0.6246 val_loss: 0.4571 val_iou: 0.6053 val_f1: 0.6098
+=> saved best model (val_iou=0.6053)
+epoch [55/100] train_loss: 0.3702 train_iou: 0.6724 val_loss: 0.4366 val_iou: 0.6198 val_f1: 0.6277
+epoch [49/100] train_loss: 0.3951 train_iou: 0.6308 val_loss: 0.4422 val_iou: 0.5988 val_f1: 0.6369
+epoch [56/100] train_loss: 0.3679 train_iou: 0.6758 val_loss: 0.4377 val_iou: 0.5733 val_f1: 0.6418
+epoch [50/100] train_loss: 0.3971 train_iou: 0.6303 val_loss: 0.4496 val_iou: 0.6003 val_f1: 0.6205
+epoch [57/100] train_loss: 0.3716 train_iou: 0.6549 val_loss: 0.4609 val_iou: 0.5932 val_f1: 0.6419
+epoch [51/100] train_loss: 0.3869 train_iou: 0.6501 val_loss: 0.4578 val_iou: 0.5716 val_f1: 0.6071
+epoch [58/100] train_loss: 0.3761 train_iou: 0.6592 val_loss: 0.4267 val_iou: 0.5941 val_f1: 0.6442
+epoch [52/100] train_loss: 0.3816 train_iou: 0.6673 val_loss: 0.4538 val_iou: 0.5728 val_f1: 0.6309
+epoch [59/100] train_loss: 0.3720 train_iou: 0.6799 val_loss: 0.4450 val_iou: 0.5922 val_f1: 0.6348
+epoch [53/100] train_loss: 0.3968 train_iou: 0.6273 val_loss: 0.4508 val_iou: 0.5564 val_f1: 0.6458
+epoch [60/100] train_loss: 0.3568 train_iou: 0.7066 val_loss: 0.4332 val_iou: 0.6245 val_f1: 0.6339
+=> saved best model (val_iou=0.6245)
+epoch [54/100] train_loss: 0.3767 train_iou: 0.6412 val_loss: 0.4403 val_iou: 0.6048 val_f1: 0.6226
+epoch [61/100] train_loss: 0.3682 train_iou: 0.6659 val_loss: 0.4291 val_iou: 0.6581 val_f1: 0.6323
+=> saved best model (val_iou=0.6581)
+epoch [55/100] train_loss: 0.3640 train_iou: 0.6800 val_loss: 0.4259 val_iou: 0.6244 val_f1: 0.6457
+=> saved best model (val_iou=0.6244)
+epoch [62/100] train_loss: 0.3688 train_iou: 0.6695 val_loss: 0.4270 val_iou: 0.6462 val_f1: 0.6361
+epoch [56/100] train_loss: 0.3732 train_iou: 0.6673 val_loss: 0.4490 val_iou: 0.5644 val_f1: 0.6326
+epoch [63/100] train_loss: 0.3510 train_iou: 0.7009 val_loss: 0.4291 val_iou: 0.6300 val_f1: 0.6388
+epoch [57/100] train_loss: 0.3684 train_iou: 0.6665 val_loss: 0.4318 val_iou: 0.5745 val_f1: 0.6456
+epoch [64/100] train_loss: 0.3589 train_iou: 0.6901 val_loss: 0.4193 val_iou: 0.6356 val_f1: 0.6385
+epoch [58/100] train_loss: 0.3717 train_iou: 0.6600 val_loss: 0.4401 val_iou: 0.5652 val_f1: 0.6533
+epoch [65/100] train_loss: 0.3441 train_iou: 0.7125 val_loss: 0.4251 val_iou: 0.6376 val_f1: 0.6315
+epoch [59/100] train_loss: 0.3657 train_iou: 0.6783 val_loss: 0.4225 val_iou: 0.6193 val_f1: 0.6543
+epoch [66/100] train_loss: 0.3515 train_iou: 0.7021 val_loss: 0.4184 val_iou: 0.6356 val_f1: 0.6402
+epoch [60/100] train_loss: 0.3561 train_iou: 0.7054 val_loss: 0.4359 val_iou: 0.6510 val_f1: 0.6315
+=> saved best model (val_iou=0.6510)
+epoch [67/100] train_loss: 0.3494 train_iou: 0.7176 val_loss: 0.4271 val_iou: 0.6336 val_f1: 0.6440
+epoch [68/100] train_loss: 0.3456 train_iou: 0.7130 val_loss: 0.4200 val_iou: 0.6378 val_f1: 0.6434
+epoch [61/100] train_loss: 0.3750 train_iou: 0.6660 val_loss: 0.4266 val_iou: 0.6168 val_f1: 0.6365
+epoch [69/100] train_loss: 0.3531 train_iou: 0.6942 val_loss: 0.4489 val_iou: 0.5640 val_f1: 0.6327
+epoch [62/100] train_loss: 0.3662 train_iou: 0.6561 val_loss: 0.4211 val_iou: 0.6002 val_f1: 0.6515
+epoch [70/100] train_loss: 0.3479 train_iou: 0.7041 val_loss: 0.4178 val_iou: 0.6383 val_f1: 0.6397
+epoch [63/100] train_loss: 0.4395 train_iou: 0.6028 val_loss: 0.5260 val_iou: 0.4948 val_f1: 0.5911
+epoch [71/100] train_loss: 0.3477 train_iou: 0.7126 val_loss: 0.4210 val_iou: 0.6451 val_f1: 0.6331
+epoch [64/100] train_loss: 0.4316 train_iou: 0.5950 val_loss: 0.4424 val_iou: 0.5760 val_f1: 0.6258
+epoch [72/100] train_loss: 0.3381 train_iou: 0.7113 val_loss: 0.4196 val_iou: 0.6197 val_f1: 0.6366
+epoch [65/100] train_loss: 0.3865 train_iou: 0.6563 val_loss: 0.4398 val_iou: 0.5904 val_f1: 0.6316
+epoch [73/100] train_loss: 0.3327 train_iou: 0.7416 val_loss: 0.4214 val_iou: 0.6255 val_f1: 0.6463
+epoch [66/100] train_loss: 0.3859 train_iou: 0.6405 val_loss: 0.4469 val_iou: 0.5687 val_f1: 0.6129
+epoch [74/100] train_loss: 0.3302 train_iou: 0.7451 val_loss: 0.4283 val_iou: 0.6520 val_f1: 0.6287
+epoch [67/100] train_loss: 0.3761 train_iou: 0.6731 val_loss: 0.4419 val_iou: 0.5479 val_f1: 0.6253
+epoch [75/100] train_loss: 0.3343 train_iou: 0.7373 val_loss: 0.4433 val_iou: 0.6054 val_f1: 0.6279
+epoch [68/100] train_loss: 0.3748 train_iou: 0.6614 val_loss: 0.4303 val_iou: 0.5954 val_f1: 0.6337
+epoch [76/100] train_loss: 0.3406 train_iou: 0.7486 val_loss: 0.4368 val_iou: 0.6265 val_f1: 0.6359
+epoch [69/100] train_loss: 0.3675 train_iou: 0.6765 val_loss: 0.4212 val_iou: 0.6155 val_f1: 0.6531
+epoch [77/100] train_loss: 0.3330 train_iou: 0.7274 val_loss: 0.4180 val_iou: 0.6149 val_f1: 0.6459
+epoch [70/100] train_loss: 0.3614 train_iou: 0.6801 val_loss: 0.4202 val_iou: 0.6010 val_f1: 0.6531
+epoch [78/100] train_loss: 0.3309 train_iou: 0.7429 val_loss: 0.4206 val_iou: 0.6517 val_f1: 0.6445
+epoch [71/100] train_loss: 0.3606 train_iou: 0.6866 val_loss: 0.4329 val_iou: 0.6169 val_f1: 0.6385
+epoch [79/100] train_loss: 0.3345 train_iou: 0.7248 val_loss: 0.4093 val_iou: 0.6725 val_f1: 0.6495
+=> saved best model (val_iou=0.6725)
+epoch [72/100] train_loss: 0.3576 train_iou: 0.6807 val_loss: 0.4265 val_iou: 0.5857 val_f1: 0.6487
+epoch [80/100] train_loss: 0.3263 train_iou: 0.7596 val_loss: 0.4150 val_iou: 0.6290 val_f1: 0.6468
+epoch [73/100] train_loss: 0.3477 train_iou: 0.7102 val_loss: 0.4234 val_iou: 0.6013 val_f1: 0.6496
+epoch [81/100] train_loss: 0.3199 train_iou: 0.7588 val_loss: 0.4180 val_iou: 0.6246 val_f1: 0.6450
+epoch [74/100] train_loss: 0.3452 train_iou: 0.7129 val_loss: 0.4544 val_iou: 0.6099 val_f1: 0.6053
+epoch [82/100] train_loss: 0.3191 train_iou: 0.7549 val_loss: 0.4186 val_iou: 0.6335 val_f1: 0.6393
+epoch [75/100] train_loss: 0.3452 train_iou: 0.7188 val_loss: 0.4229 val_iou: 0.6265 val_f1: 0.6436
+epoch [83/100] train_loss: 0.3325 train_iou: 0.7290 val_loss: 0.4310 val_iou: 0.6379 val_f1: 0.6329
+epoch [76/100] train_loss: 0.3467 train_iou: 0.7223 val_loss: 0.4224 val_iou: 0.5914 val_f1: 0.6578
+epoch [84/100] train_loss: 0.3244 train_iou: 0.7420 val_loss: 0.4131 val_iou: 0.6411 val_f1: 0.6507
+epoch [77/100] train_loss: 0.3485 train_iou: 0.6995 val_loss: 0.4128 val_iou: 0.6305 val_f1: 0.6491
+epoch [85/100] train_loss: 0.3241 train_iou: 0.7541 val_loss: 0.4251 val_iou: 0.6396 val_f1: 0.6347
+epoch [78/100] train_loss: 0.3442 train_iou: 0.7098 val_loss: 0.4195 val_iou: 0.6251 val_f1: 0.6462
+epoch [86/100] train_loss: 0.3214 train_iou: 0.7589 val_loss: 0.4222 val_iou: 0.6189 val_f1: 0.6427
+epoch [79/100] train_loss: 0.3391 train_iou: 0.6999 val_loss: 0.4121 val_iou: 0.6366 val_f1: 0.6567
+epoch [87/100] train_loss: 0.3230 train_iou: 0.7579 val_loss: 0.4188 val_iou: 0.6508 val_f1: 0.6423
+epoch [88/100] train_loss: 0.3175 train_iou: 0.7676 val_loss: 0.4186 val_iou: 0.6512 val_f1: 0.6417
+epoch [80/100] train_loss: 0.3378 train_iou: 0.7275 val_loss: 0.4172 val_iou: 0.6169 val_f1: 0.6498
+epoch [89/100] train_loss: 0.3183 train_iou: 0.7649 val_loss: 0.4263 val_iou: 0.6542 val_f1: 0.6299
+epoch [81/100] train_loss: 0.3291 train_iou: 0.7443 val_loss: 0.4189 val_iou: 0.6531 val_f1: 0.6453
+=> saved best model (val_iou=0.6531)
+epoch [90/100] train_loss: 0.3131 train_iou: 0.7725 val_loss: 0.4190 val_iou: 0.6463 val_f1: 0.6379
+epoch [82/100] train_loss: 0.3304 train_iou: 0.7390 val_loss: 0.4188 val_iou: 0.6272 val_f1: 0.6467
+epoch [91/100] train_loss: 0.3160 train_iou: 0.7797 val_loss: 0.4148 val_iou: 0.6408 val_f1: 0.6431
+epoch [83/100] train_loss: 0.3309 train_iou: 0.7365 val_loss: 0.4111 val_iou: 0.6735 val_f1: 0.6517
+=> saved best model (val_iou=0.6735)
+epoch [92/100] train_loss: 0.3160 train_iou: 0.7671 val_loss: 0.4126 val_iou: 0.6684 val_f1: 0.6443
+epoch [84/100] train_loss: 0.3331 train_iou: 0.7318 val_loss: 0.4095 val_iou: 0.6503 val_f1: 0.6543
+epoch [93/100] train_loss: 0.3107 train_iou: 0.7644 val_loss: 0.4188 val_iou: 0.6760 val_f1: 0.6397
+=> saved best model (val_iou=0.6760)
+epoch [85/100] train_loss: 0.3304 train_iou: 0.7477 val_loss: 0.4035 val_iou: 0.6406 val_f1: 0.6569
+epoch [94/100] train_loss: 0.3157 train_iou: 0.7664 val_loss: 0.4182 val_iou: 0.6772 val_f1: 0.6402
+=> saved best model (val_iou=0.6772)
+epoch [86/100] train_loss: 0.3281 train_iou: 0.7298 val_loss: 0.4015 val_iou: 0.6447 val_f1: 0.6623
+epoch [95/100] train_loss: 0.3116 train_iou: 0.7752 val_loss: 0.4180 val_iou: 0.6740 val_f1: 0.6363
+epoch [87/100] train_loss: 0.3284 train_iou: 0.7459 val_loss: 0.4091 val_iou: 0.6618 val_f1: 0.6525
+epoch [96/100] train_loss: 0.3166 train_iou: 0.7742 val_loss: 0.4141 val_iou: 0.6530 val_f1: 0.6418
+epoch [88/100] train_loss: 0.3197 train_iou: 0.7620 val_loss: 0.4087 val_iou: 0.6627 val_f1: 0.6536
+epoch [97/100] train_loss: 0.3008 train_iou: 0.7860 val_loss: 0.4161 val_iou: 0.6534 val_f1: 0.6421
+epoch [89/100] train_loss: 0.3268 train_iou: 0.7516 val_loss: 0.4176 val_iou: 0.6498 val_f1: 0.6398
+epoch [98/100] train_loss: 0.3056 train_iou: 0.7963 val_loss: 0.4215 val_iou: 0.6483 val_f1: 0.6382
+epoch [90/100] train_loss: 0.3246 train_iou: 0.7492 val_loss: 0.4104 val_iou: 0.6365 val_f1: 0.6576
+epoch [99/100] train_loss: 0.3050 train_iou: 0.7816 val_loss: 0.4170 val_iou: 0.6521 val_f1: 0.6410
+Training finished. Best val IoU: 0.6772
+epoch [91/100] train_loss: 0.3253 train_iou: 0.7546 val_loss: 0.4325 val_iou: 0.6135 val_f1: 0.6278
+epoch [92/100] train_loss: 0.3229 train_iou: 0.7564 val_loss: 0.4177 val_iou: 0.6685 val_f1: 0.6451
+epoch [93/100] train_loss: 0.3137 train_iou: 0.7586 val_loss: 0.4067 val_iou: 0.6630 val_f1: 0.6537
+epoch [94/100] train_loss: 0.3178 train_iou: 0.7571 val_loss: 0.4067 val_iou: 0.6516 val_f1: 0.6573
+epoch [95/100] train_loss: 0.3305 train_iou: 0.7473 val_loss: 0.4058 val_iou: 0.6639 val_f1: 0.6552
+epoch [96/100] train_loss: 0.3219 train_iou: 0.7529 val_loss: 0.4124 val_iou: 0.6462 val_f1: 0.6503
+epoch [97/100] train_loss: 0.3108 train_iou: 0.7719 val_loss: 0.4057 val_iou: 0.6536 val_f1: 0.6564
+epoch [98/100] train_loss: 0.3116 train_iou: 0.7776 val_loss: 0.4065 val_iou: 0.6779 val_f1: 0.6553
+=> saved best model (val_iou=0.6779)
+epoch [99/100] train_loss: 0.3177 train_iou: 0.7650 val_loss: 0.4062 val_iou: 0.6650 val_f1: 0.6548
+Training finished. Best val IoU: 0.6779
