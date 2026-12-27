@@ -1,6 +1,17 @@
 # DL_final · LLM4Seg 医学图像分割复现
 
-本项目复现 LLM4Seg，将预训练语言模型层嵌入图像分割网络，并在统一的训练与评估流程下比较有无 LLM 的效果。主实验覆盖 BUSI、KvasirSEG 和 TNSCUI，另在 BUSI 上考察 U-Net 加入 LLM、注意力模块的放置位置，以及训练轮数的影响。
+本项目是深度学习课程期末大作业，复现并扩展 MICCAI 2025 的 LLM4Seg（*Pre-trained LLM is a Semantic-Aware and Generalizable Segmentation Booster*）。项目统一了模型的训练与评估流程，在 BUSI、KvasirSEG 和 TNSCUI 上检验预训练语言模型层对分割的影响，并在 BUSI 上分析失败样本、比较注意力模块的插入位置。
+
+## 方法
+
+医学图像中的低对比度和模糊边界容易造成漏检与误检。LLM4Seg 在 CNN 编码器和解码器之间加入一个冻结的预训练 LLM 层，用自注意力在图像不同位置之间交换信息。
+
+```text
+CNN 编码器 → 展平空间维度并投影 → 冻结的 LLM 层
+           → 投影回原通道数并恢复特征图 → CNN 解码器 → 分割掩膜
+```
+
+输入 LLM 的是图像特征 token，不需要文本提示。默认训练 CNN 和投影适配器，保留 LLM 层的预训练权重。除 CMUNeXt 外，项目也在 U-Net 的瓶颈处接入同一模块。
 
 ## 环境与数据
 
@@ -21,6 +32,14 @@ data/<dataset>/
 └── id/            # train.txt、val.txt、test.txt
 ```
 
+| 数据集 | 分割任务 | 训练 | 验证 | 测试 |
+| --- | --- | ---: | ---: | ---: |
+| BUSI | 乳腺超声病灶 | 624 | 78 | 78 |
+| KvasirSEG | 内镜息肉 | 800 | 100 | 100 |
+| TNSCUI | 甲状腺超声结节 | 2915 | 364 | 365 |
+
+主实验使用固定的约 8∶1∶1 划分、256×256 输入、SGD（初始学习率 0.01，权重衰减 1e-4）、BCE + Dice 损失和种子 41，训练 100 轮。通常使用 batch size 8，汇报中的 U-Net + LLM 实验因显存限制使用 4。原论文或配套源码采用不同的数据划分、评估集和训练设置，因此下文比较本项目同一测试集内的结果。当前结果对应单次运行。
+
 ## 训练与评估
 
 以 BUSI 上的 CMUNeXt 基线为例。训练以验证集 IoU 选择最佳检查点，评估默认使用测试集并输出 IoU 和 F1。
@@ -39,9 +58,11 @@ python experiments/train.py --model CMUNeXt-LLM --llm_mode deepseek --dataset BU
 python experiments/eval.py --model CMUNeXt-LLM --llm_mode deepseek --dataset BUSI --data_root data --results_root runs --ckpt runs/CMUNeXt-LLM-Deepseek_BUSI/best.pth
 ```
 
+层号从 0 开始。汇报中的 DeepSeek 使用第 27 层，Llama-3.2-1B 使用第 14 层。[当前代码](experiments/common/config.py) 的 Llama 默认层号为 15。按汇报设置复现时，在 Llama 的训练和评估命令中均显式传入 `--llm_layer 14`。
+
 ## 实验结果
 
-以下是主实验中 CMUNeXt 及其两种 LLM 变体的测试集结果。每一列按 **IoU / F1** 展示。DeepSeek 变体在 BUSI 上的两项指标均高于 CMUNeXt 基线，而在 KvasirSEG 上，基线的两项指标更高。
+以下是主实验中 CMUNeXt 及其两种 LLM 变体的测试集结果，单元格按 **IoU / F1** 展示。
 
 | 模型 | BUSI | KvasirSEG | TNSCUI |
 | --- | ---: | ---: | ---: |
@@ -49,7 +70,21 @@ python experiments/eval.py --model CMUNeXt-LLM --llm_mode deepseek --dataset BUS
 | CMUNeXt + Llama | 0.6636 / 0.6470 | 0.8065 / 0.8756 | 0.7656 / 0.8476 |
 | CMUNeXt + DeepSeek | 0.6889 / 0.6641 | 0.8101 / 0.8835 | 0.7594 / 0.8416 |
 
-完整数据见 [主实验与 U-Net 扩展](results/all_results.csv)、[BUSI 300 轮实验](results_300ep/all_results.csv) 和 [注意力位置对比](results_improvement/all_results.csv)。实验设置、失败样本分析和讨论见 [实验报告](EXPERIMENT_REPORT.md)。
+DeepSeek 变体在 BUSI 上将 CMUNeXt 的 IoU 从 67.00% 提高到 68.89%。KvasirSEG 上 CMUNeXt 基线的 IoU 更高，TNSCUI 上则由 TransUNet 取得主实验最高 IoU（77.78%）。BUSI 的 300 轮补充实验中，CMUNeXt 和 CMUNeXt + Llama 分别取得 68.93% 和 68.76% IoU。LLM 的收益随数据集和训练设置而变化。参见 [主实验与 U-Net 扩展](results/all_results.csv) 和 [BUSI 300 轮实验](results_300ep/all_results.csv)。
+
+### BUSI 失败分析与注意力消融
+
+CMUNeXt + DeepSeek 在 BUSI 测试集 IoU 最低的 10 个样本中，有 6 个来自正常图像。正常图像在整个测试集里占 14/78，这些样本上的前景预测属于假阳性。项目据此用 EMCAD 的通道注意力（CAB）和空间注意力（SAB）对特征加权，比较在 LLM 层之前（AttnPre）和之后（AttnPost）插入注意力的效果。参见 [失败样本统计](results/CMUNeXt-LLM-Deepseek_BUSI/failure_analysis/failure_analysis.json) 和 [注意力模块实现](experiments/models/cmunext_llm_attn.py)。
+
+| BUSI 模型 | 测试 IoU | 测试 F1 | 相对原 DeepSeek 变体的 IoU |
+| --- | ---: | ---: | ---: |
+| CMUNeXt + DeepSeek | 0.6889 | 0.6641 | — |
+| AttnPre | 0.6958 | 0.6514 | +0.69 个百分点 |
+| AttnPost | 0.6841 | 0.6550 | −0.48 个百分点 |
+
+AttnPre 提高了平均 IoU，F1 则有所下降。对照图中，`normal (77)` 的假阳性区域缩小，而 `benign (116)` 的小病灶在两种模型中依然漏检。可对照查看 [原 DeepSeek 变体的失败样本](results/CMUNeXt-LLM-Deepseek_BUSI/failure_analysis/figures)、[AttnPre 的失败样本](results_improvement/CMUNeXt-LLM-AttnPre-Deepseek_BUSI/failure_analysis/figures) 和 [完整消融结果](results_improvement/all_results.csv)。
+
+更多实验细节见 [实验报告](EXPERIMENT_REPORT.md)。
 
 ## 代码目录
 
